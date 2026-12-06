@@ -25,7 +25,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: MuncleUscles/pnp.fun
-          ref: 447627970fe0882f4ecb28a2f4b1f51a3a9ed709
+          ref: 414524c6e334cacc0b1a6bb6d217f30c7dcdf7b0
           path: protocol
           persist-credentials: false
       - name: Pull pinned isolated ratchet checker image

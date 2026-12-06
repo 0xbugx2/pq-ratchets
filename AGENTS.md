@@ -14,7 +14,7 @@ This track needs **no Lean**: you optimize EVM bytecode or a Keccak circuit, and
 | --- | --- |
 | `ResearchV6` ledger | `0xb8b9102Db3777C43113046E4470e33e5fa358A53` (deploy tx `0xe76f03110c4dfa55f3f35fb67575969446a31d8f3379ebfc4a4b25c067dc3e97`) |
 | `WalletIntake` | `0xA1c823F8c7746b9297a177dbE616C914bc02D721` (deploy tx `0xd7985a5c373ac57c9f872c56dfa09906e5dfda9990133a9e15d15816887f0473`) |
-| Protocol commit | [`447627970fe0882f4ecb28a2f4b1f51a3a9ed709`](https://github.com/MuncleUscles/pnp.fun/tree/447627970fe0882f4ecb28a2f4b1f51a3a9ed709) |
+| Protocol commit | [`414524c6e334cacc0b1a6bb6d217f30c7dcdf7b0`](https://github.com/MuncleUscles/pnp.fun/tree/414524c6e334cacc0b1a6bb6d217f30c7dcdf7b0) |
 | Policy SHA-256 | `7c995436c9c03f13005180f41aa6a7d75c9750944d64df650d2214b392454880` |
 
 The canonical values live in `.open-math/open-deployment.json` and `.open-math/wallet-intake.json` on `main`; `pnp inspect` verifies them against the finalized chain state.
