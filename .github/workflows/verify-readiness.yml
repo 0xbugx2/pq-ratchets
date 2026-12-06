@@ -1,0 +1,38 @@
+name: Post-Quantum EVM & Circuit Ratchets checker readiness
+on:
+  pull_request:
+    branches: [main]
+    paths: ['.open-math/**', 'baselines/**', '.github/workflows/verify-readiness.yml', '.github/check-verifier.py']
+  push:
+    branches: [main]
+    paths: ['.open-math/**', 'baselines/**', '.github/workflows/verify-readiness.yml', '.github/check-verifier.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - name: Read this exact reviewed problem configuration
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: problem
+          persist-credentials: false
+      - name: Read the pinned protocol implementation
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: MuncleUscles/pnp.fun
+          ref: 447627970fe0882f4ecb28a2f4b1f51a3a9ed709
+          path: protocol
+          persist-credentials: false
+      - name: Pull pinned isolated ratchet checker image
+        working-directory: protocol
+        run: bash github/build-ratchet-v1.sh
+        env:
+          RATCHET_V1_IMAGE: ${{ vars.RATCHET_V1_IMAGE || '' }}
+      - name: Check ratchet acceptance and rejection
+        working-directory: protocol
+        run: python3 ../problem/.github/check-verifier.py ../problem

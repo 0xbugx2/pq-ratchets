@@ -1,0 +1,39 @@
+"""Run one accepted and one rejected ratchet artifact through the trusted production checker."""
+from pathlib import Path
+import hashlib, json, os, subprocess, sys, tempfile
+problem = Path(sys.argv[1]).resolve()
+config = json.loads((problem / '.open-math/open.json').read_text())
+policy_bytes = (problem / config['policy']['path']).read_bytes()
+policy = json.loads(policy_bytes)
+commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+assert commit == config['protocol']['commit'], (commit, config['protocol']['commit'])
+assert hashlib.sha256(policy_bytes).hexdigest() == config['policy']['sha256']
+assert config['id'] == 'pq-ratchets' and policy['version'] == 8 and policy['checker'] == 'equivalence-ratchet-v1'
+image = os.environ.get('TRUSTED_RATCHET_IMAGE', '')
+assert '@sha256:' in image or image.startswith('sha256:'), 'TRUSTED_RATCHET_IMAGE missing'
+target_id = 'whir-pcs-fold-evm'
+ratchet = next(r for r in policy['ratchets'] if r['id'] == target_id)
+target = json.loads((problem / 'baselines' / target_id / 'target.json').read_text())
+reference = (problem / 'baselines' / target_id / target['reference']['file']).read_text().strip().lower()
+assert hashlib.sha256((problem / 'baselines' / target_id / target['reference']['file']).read_bytes()).hexdigest() == target['reference']['sha256']
+bytecode = reference if reference.startswith('0x') else '0x' + reference
+cases = [
+    ('reference bytecode', bytecode, True),
+    # PUSH1 0 PUSH1 0 RETURN: succeeds with empty return data for every input, never equivalent.
+    ('empty-return bytecode', '0x60006000f3', False),
+]
+with tempfile.TemporaryDirectory() as work:
+    cfg = Path(work) / 'ratchet.json'
+    cfg.write_text(json.dumps(ratchet))
+    for label, code, expected in cases:
+        artifact = Path(work) / 'artifact.json'
+        artifact.write_text(json.dumps({'format': 'evm-equivalence-v1', 'target': target_id, 'bytecode': code}) + '\n')
+        result = subprocess.run([sys.executable, '-B', 'scripts/verify_ratchet.py', '--checker', ratchet['checker'],
+            '--artifact', str(artifact), '--ratchet-config', str(cfg)], capture_output=True, text=True, timeout=1600)
+        report = json.loads(result.stdout)
+        assert report['production_verified'] is expected and result.returncode == (0 if expected else 1), (label, report, result.stderr[-2000:])
+        if expected:
+            assert report['image'] == image and report['ratchet']['metric_value'] == ratchet['baseline_value'], report
+            print(target_id, label, 'accepted by the isolated checker at', report['ratchet']['metric_value'], ratchet['metric'])
+        else:
+            print(target_id, label, 'rejected:', report['error'][:300])

@@ -1,0 +1,94 @@
+{
+  "version": 8,
+  "problem": "pq-ratchets",
+  "repository": "MuncleUscles/pq-ratchets",
+  "branch": "research",
+  "objective": "Lower the exact, checker-measured cost of post-quantum Ethereum kernels without Lean: EVM bytecode for ETHFALCON (n = 64) and ML-DSA (n = 64) verification, a SPHINCS+-style FORS/WOTS/Merkle kernel and a WHIR KoalaBear^5 folding round (exact symbolic worst-case execution gas), and the 24-round Keccak-f[1600] circuit (AND gates). Every rung must be proven equivalent to the pinned reference by the pinned equivalence-ratchet checker and beat the live frontier by the enrolled minimum step; GenLayer judges the incremental value of the method.",
+  "toolchain": "lean4:4.36.0",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "admission": "open",
+  "notes": "Policy v8 equivalence-ratchet-v1: contributions are ratchet artifacts checked in the pinned isolated ratchet image (evm-equivalence-v1, keccak24-circuit-v1); no Lean proof is required or accepted. The ResearchV6 contract alone enforces the hard bound, the minimum step and the frontier. At most one credited research note per GitHub account; splitting one improvement into sequential rungs earns nothing after the first installment.",
+  "mathlib": {
+    "repository": "leanprover-community/mathlib4",
+    "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "libraries": [
+    {
+      "prefix": "EthLib",
+      "repository": "ethereum/EthLib",
+      "commit": "212d502f4cdecf59985e427a7c31e5a623be5416"
+    },
+    {
+      "prefix": "VCVio",
+      "repository": "Verified-zkEVM/VCVio",
+      "commit": "de1c84d6a948a3f7f6b379d94dd4358904188b34"
+    },
+    {
+      "prefix": "QuantumFoundations",
+      "repository": "lean-crypto-foundations/QuantumFoundations",
+      "commit": "5ecbeec205ce3e9e4a5b7cb900c181884856ba19"
+    },
+    {
+      "prefix": "PolyFun",
+      "repository": "Verified-zkEVM/PolyFun",
+      "commit": "7f64d8b21a0e52d5f84b1a9477e9e65e44edf429"
+    }
+  ],
+  "checker": "equivalence-ratchet-v1",
+  "ratchets": [
+    {
+      "id": "ethfalcon-ntt64-norm-evm",
+      "metric": "exec_gas",
+      "direction": "minimize",
+      "baseline_value": 365268,
+      "min_step_delta": 3650,
+      "hard_bound": 12000,
+      "checker": "evm-equivalence-v1",
+      "reference_hash": "6bc99c3c170f37e05f6669945814f8c67115bf7d039a2be6e304765cc5e7db0b"
+    },
+    {
+      "id": "mldsa-ntt64-norm-evm",
+      "metric": "exec_gas",
+      "direction": "minimize",
+      "baseline_value": 231892,
+      "min_step_delta": 2300,
+      "hard_bound": 10000,
+      "checker": "evm-equivalence-v1",
+      "reference_hash": "1aae809031db09aa3951f9f5ddc2fbad369d6f1cce1a1410cbcee3312e333797"
+    },
+    {
+      "id": "sphincs-fors-wots-evm",
+      "metric": "exec_gas",
+      "direction": "minimize",
+      "baseline_value": 138223,
+      "min_step_delta": 1380,
+      "hard_bound": 8000,
+      "checker": "evm-equivalence-v1",
+      "reference_hash": "399175f74fab92bb97e76883ba1108a1928dc94a85ecdd57a1063f09ebfc58f6"
+    },
+    {
+      "id": "whir-pcs-fold-evm",
+      "metric": "exec_gas",
+      "direction": "minimize",
+      "baseline_value": 127842,
+      "min_step_delta": 1280,
+      "hard_bound": 3000,
+      "checker": "evm-equivalence-v1",
+      "reference_hash": "fbd19fd02097cb690a78095a7327bd212d01ee2c8994dd92a87a35903ff0dde2"
+    },
+    {
+      "id": "keccak24",
+      "metric": "and_gates",
+      "direction": "minimize",
+      "baseline_value": 38400,
+      "min_step_delta": 64,
+      "hard_bound": 1600,
+      "checker": "keccak24-circuit-v1",
+      "reference_hash": "7dab346df570d4f95eaab6abca9c1b420c47a9f3a8c39c07bb4cd0a01b0afa8e"
+    }
+  ]
+}

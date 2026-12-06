@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 5,
+  "id": "pq-ratchets",
+  "repository": "MuncleUscles/pq-ratchets",
+  "branch": "research",
+  "configBranch": "main",
+  "protocol": {
+    "repository": "MuncleUscles/pnp.fun",
+    "commit": "447627970fe0882f4ecb28a2f4b1f51a3a9ed709"
+  },
+  "policy": {
+    "path": ".open-math/open-policy.json",
+    "sha256": "7c995436c9c03f13005180f41aa6a7d75c9750944d64df650d2214b392454880"
+  }
+}
