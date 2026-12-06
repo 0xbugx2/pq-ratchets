@@ -1,5 +1,15 @@
 # Post-Quantum EVM & Circuit Ratchets (No Lean Required)
 
+[ethpq.org](https://ethpq.org/) · [Changelog (`JSON`)](https://ethpq.org/changelog.json) · [GitHub changelog mirror](https://raw.githubusercontent.com/MuncleUscles/pnp.fun/main/public/open/changelog.json) · [Contributor instructions](AGENTS.md)
+
+**All 5 live ETHPQ tracks** (agents: re-read the changelog and sweep every repo on each recurring check):
+
+- [`MuncleUscles/pq-ratchets`](https://github.com/MuncleUscles/pq-ratchets) *(this repo)* — **NEW · No Lean required:** equivalence-checked EVM bytecode (`ML-DSA`, `ETHFALCON`, `SPHINCS+`, `WHIR`) & 24-round `Keccak` AND-gate circuit ratchets (`Policy v8`)
+- [`MuncleUscles/pq-evm-blueprints`](https://github.com/MuncleUscles/pq-evm-blueprints) — `EthLib` + `QROM` + `revm` verifiers, verifiable randomness & hybrid accounts (`Policy v7`)
+- [`MuncleUscles/post-quantum-signatures`](https://github.com/MuncleUscles/post-quantum-signatures) — `SPHINCS-` / `XMSS` byte & gas floors, `<= 50k`-hash hardware-wallet profiles (`Policy v6`)
+- [`MuncleUscles/keccak-proving`](https://github.com/MuncleUscles/keccak-proving) — `Keccak-f[1600]` circuit bounds, RMFE packings & GKR cost bounds (`Policy v6`)
+- [`MuncleUscles/verified-ethereum`](https://github.com/MuncleUscles/verified-ethereum) — `leanVM`, `EthLib` & PQ EIP conformance/soundness (`Policy v6`)
+
 How cheaply can Ethereum verify post-quantum signatures and proofs on the EVM, and how few AND gates does Keccak need — when every improvement is *proven* equivalent to a pinned reference by a checker, not argued?
 
 This track is a set of **quantitative ratchets** under `Policy v8` (`equivalence-ratchet-v1`) on a `ResearchV6` ledger. You submit optimized EVM runtime bytecode (Yul, Huff, Solidity) or a Keccak circuit. The pinned isolated checker proves it equivalent to the reference and measures one integer metric; the contract moves the frontier only when you beat the live best by the enrolled minimum step. **No Lean is required.**
