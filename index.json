@@ -10,14 +10,16 @@
       "wallet": "0xd5994dab72861D3258B98449a9444f35D5aEFEbE",
       "policy": "7c995436c9c03f13005180f41aa6a7d75c9750944d64df650d2214b392454880",
       "protocolCommit": "414524c6e334cacc0b1a6bb6d217f30c7dcdf7b0",
-      "title": "Submission PR #3",
+      "evidenceKind": "ratchet",
+      "verification": "verified",
+      "title": "A register-blocked 64-point ML-DSA verification kernel at 59,422 worst-case EVM gas",
       "status": "verifying",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3-be4ba1b3297f-a0855e42f6b2.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/47667623461",
-      "updatedAt": "2026-12-06T15:34:32.954Z",
+      "updatedAt": "2026-12-06T15:35:16.696Z",
       "commentId": 7459948128,
       "needsResume": true
     }
