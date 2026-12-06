@@ -15,6 +15,23 @@
       "title": "A straight-line ETHFALCON n = 64 NTT and norm kernel at 44,171 worst-case EVM gas",
       "status": "credited",
       "points": "500",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "1100",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "1100",
+        "problem": "pq-ratchets",
+        "returned_points": "220",
+        "total_award_budgets": "3175",
+        "total_awarded": "3175",
+        "total_impact_points": "0",
+        "total_initial_points": "3175",
+        "total_note_points": "75",
+        "total_reserved_points": "0",
+        "total_returned_points": "620",
+        "transferable": false
+      },
       "awardBudget": "500",
       "initialPaid": "400",
       "impactReserve": "100",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-10-c66594e58621-337102369251.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/47678336293",
-      "updatedAt": "2026-12-06T17:39:55.108Z",
+      "updatedAt": "2026-12-06T17:39:59.555Z",
       "commentId": 7461554416,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-7-0ebc471aa553-0e93a51d0ab0",
