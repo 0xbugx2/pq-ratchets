@@ -11,7 +11,7 @@
     "Quot.sound"
   ],
   "admission": "open",
-  "notes": "Policy v8 equivalence-ratchet-v1: contributions are ratchet artifacts checked in the pinned isolated ratchet image (evm-equivalence-v1, keccak24-circuit-v1); no Lean proof is required or accepted. The ResearchV6 contract alone enforces the hard bound, the minimum step and the frontier. At most one credited research note per GitHub account; splitting one improvement into sequential rungs earns nothing after the first installment.",
+  "notes": "Policy v8 equivalence-ratchet-v1: contributions are ratchet artifacts checked in the pinned isolated ratchet image (evm-equivalence-v1, keccak24-circuit-v1); no Lean proof is required or accepted. Wave 4.1 EVM targets also pin max_codesize, a runtime-bytecode cap that blocks straight-line unrolling. The ResearchV6 contract alone enforces the hard bound, the minimum step and the frontier. At most one credited research note per GitHub account; splitting one improvement into sequential rungs earns nothing after the first installment.",
   "mathlib": {
     "repository": "leanprover-community/mathlib4",
     "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
@@ -89,6 +89,26 @@
       "hard_bound": 1600,
       "checker": "keccak24-circuit-v1",
       "reference_hash": "7dab346df570d4f95eaab6abca9c1b420c47a9f3a8c39c07bb4cd0a01b0afa8e"
+    },
+    {
+      "id": "whir-johnson128-coset8-evm",
+      "metric": "exec_gas",
+      "direction": "minimize",
+      "baseline_value": 62699,
+      "min_step_delta": 630,
+      "hard_bound": 1500,
+      "checker": "evm-equivalence-v1",
+      "reference_hash": "cdc17dfcda92e8e704c6937bdc5cc196d89451b3c919d191c7aa0bb3f8c37807"
+    },
+    {
+      "id": "shake256-keccak-perm-evm",
+      "metric": "exec_gas",
+      "direction": "minimize",
+      "baseline_value": 71420,
+      "min_step_delta": 720,
+      "hard_bound": 2000,
+      "checker": "evm-equivalence-v1",
+      "reference_hash": "5516116a28a129498cc84856b04005d8b955683dd128bc33b4a32db99bf5a3d3"
     }
   ]
 }
