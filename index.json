@@ -15,6 +15,23 @@
       "title": "A straight-line SPHINCS+-style FORS, WOTS and Merkle kernel at 17,037 worst-case EVM gas",
       "status": "credited",
       "points": "600",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "600",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "600",
+        "problem": "pq-ratchets",
+        "returned_points": "120",
+        "total_award_budgets": "1900",
+        "total_awarded": "1900",
+        "total_impact_points": "0",
+        "total_initial_points": "1900",
+        "total_note_points": "0",
+        "total_reserved_points": "0",
+        "total_returned_points": "380",
+        "transferable": false
+      },
       "awardBudget": "600",
       "initialPaid": "480",
       "impactReserve": "120",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-5-d54923c964b2-22af64aaabb8.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/47673242723",
-      "updatedAt": "2026-12-06T16:37:48.535Z",
+      "updatedAt": "2026-12-06T16:37:54.682Z",
       "commentId": 7460757032,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-1-65a1149e4c54-64868f6f0042",
