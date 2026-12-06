@@ -15,15 +15,32 @@
       "title": "Tight 64-bit signed packing for four WHIR fold coordinates in one EVM word",
       "status": "rejected",
       "points": "0",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "2300",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "2300",
+        "problem": "pq-ratchets",
+        "returned_points": "460",
+        "total_award_budgets": "7475",
+        "total_awarded": "7475",
+        "total_impact_points": "0",
+        "total_initial_points": "7475",
+        "total_note_points": "75",
+        "total_reserved_points": "0",
+        "total_returned_points": "1480",
+        "transferable": false
+      },
       "impact": null,
       "dependencies": [
         "pr-7-0ebc471aa553-0e93a51d0ab0"
       ],
       "report": "reports/pr-26-69d8d778dc5d-0a66121b330b.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/47702172694",
-      "updatedAt": "2026-12-06T21:18:58.357Z",
+      "updatedAt": "2026-12-06T21:19:05.168Z",
       "commentId": 7465002321,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-24-48564459a1c5-6ca08c0813ff",
