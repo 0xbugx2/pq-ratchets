@@ -13,7 +13,7 @@
       "evidenceKind": "research-note",
       "verification": "not-formal",
       "title": "Tight 64-bit signed packing for four WHIR fold coordinates in one EVM word",
-      "status": "submitted",
+      "status": "provisional",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -21,7 +21,7 @@
       ],
       "report": "reports/pr-26-69d8d778dc5d-0a66121b330b.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/47702172694",
-      "updatedAt": "2026-12-06T21:14:36.845Z",
+      "updatedAt": "2026-12-06T21:14:42.982Z",
       "commentId": 7465002321,
       "needsResume": true
     },
