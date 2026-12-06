@@ -15,6 +15,23 @@
       "title": "A straight-line ML-DSA n = 64 NTT and norm kernel at 26,181 worst-case EVM gas",
       "status": "credited",
       "points": "600",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "1700",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "1700",
+        "problem": "pq-ratchets",
+        "returned_points": "340",
+        "total_award_budgets": "3775",
+        "total_awarded": "3775",
+        "total_impact_points": "0",
+        "total_initial_points": "3775",
+        "total_note_points": "75",
+        "total_reserved_points": "0",
+        "total_returned_points": "740",
+        "transferable": false
+      },
       "awardBudget": "600",
       "initialPaid": "480",
       "impactReserve": "120",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-11-58c865436ef1-3d64163d6f1b.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/47680789632",
-      "updatedAt": "2026-12-06T17:53:32.613Z",
+      "updatedAt": "2026-12-06T17:53:37.814Z",
       "commentId": 7461844058,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-10-c66594e58621-337102369251",
