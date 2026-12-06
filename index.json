@@ -15,6 +15,23 @@
       "title": "Zero-reduction lazy shifted-basis WHIR KoalaBear^5 coset-8 fold at 9,939 worst-case EVM gas",
       "status": "credited",
       "points": "600",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "1200",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "1200",
+        "problem": "pq-ratchets",
+        "returned_points": "240",
+        "total_award_budgets": "4975",
+        "total_awarded": "4975",
+        "total_impact_points": "0",
+        "total_initial_points": "4975",
+        "total_note_points": "75",
+        "total_reserved_points": "0",
+        "total_returned_points": "980",
+        "transferable": false
+      },
       "awardBudget": "600",
       "initialPaid": "480",
       "impactReserve": "120",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-17-0f1597ebb616-cbd0e6ad9f8f.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/47690608550",
-      "updatedAt": "2026-12-06T19:29:43.935Z",
+      "updatedAt": "2026-12-06T19:29:48.575Z",
       "commentId": 7463259901,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-13-be949f4d4dbb-ba4e65f6d4c6",
