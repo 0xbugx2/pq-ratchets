@@ -15,6 +15,23 @@
       "title": "Fused unrolled-round 3-round FIPS-202 Keccak-f[1600] SHAKE slice at 8,701 worst-case EVM gas",
       "status": "credited",
       "points": "800",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "2000",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "2000",
+        "problem": "pq-ratchets",
+        "returned_points": "400",
+        "total_award_budgets": "6275",
+        "total_awarded": "6275",
+        "total_impact_points": "0",
+        "total_initial_points": "6275",
+        "total_note_points": "75",
+        "total_reserved_points": "0",
+        "total_returned_points": "1240",
+        "transferable": false
+      },
       "awardBudget": "800",
       "initialPaid": "640",
       "impactReserve": "160",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-21-7e46c1380d21-e4ef0f0c05ce.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/47695312278",
-      "updatedAt": "2026-12-06T20:14:07.282Z",
+      "updatedAt": "2026-12-06T20:14:11.761Z",
       "commentId": 7463959247,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-18-ac6ac68033a9-97fc28bd343d",
