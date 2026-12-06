@@ -15,8 +15,8 @@ target_id = 'whir-pcs-fold-evm'
 ratchet = next(r for r in policy['ratchets'] if r['id'] == target_id)
 target = json.loads((problem / 'baselines' / target_id / 'target.json').read_text())
 reference = (problem / 'baselines' / target_id / target['reference']['file']).read_text().strip().lower()
-assert hashlib.sha256((problem / 'baselines' / target_id / target['reference']['file']).read_bytes()).hexdigest() == target['reference']['sha256']
 bytecode = reference if reference.startswith('0x') else '0x' + reference
+assert hashlib.sha256(bytes.fromhex(bytecode[2:])).hexdigest() == target['reference']['sha256'], 'reference bytecode differs from its pin'
 cases = [
     ('reference bytecode', bytecode, True),
     # PUSH1 0 PUSH1 0 RETURN: succeeds with empty return data for every input, never equivalent.
