@@ -15,6 +15,23 @@
       "title": "Per-word canonicity test and lazy sumcheck for the WHIR coset-8 fold at 7,322 gas",
       "status": "credited",
       "points": "600",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "1300",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "1300",
+        "problem": "pq-ratchets",
+        "returned_points": "260",
+        "total_award_budgets": "8675",
+        "total_awarded": "8675",
+        "total_impact_points": "0",
+        "total_initial_points": "8675",
+        "total_note_points": "75",
+        "total_reserved_points": "0",
+        "total_returned_points": "1720",
+        "transferable": false
+      },
       "awardBudget": "600",
       "initialPaid": "480",
       "impactReserve": "120",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-28-04831fa7b860-0cbb00797c2e.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/47705768318",
-      "updatedAt": "2026-12-06T21:56:16.041Z",
+      "updatedAt": "2026-12-06T21:56:20.919Z",
       "commentId": 7465517841,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-25-9d43820f80bc-0be345d864cd",
