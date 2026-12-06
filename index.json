@@ -15,6 +15,23 @@
       "title": "A packed-row 3-round Keccak-f[1600] slice at 6,691 worst-case EVM gas",
       "status": "credited",
       "points": "600",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "2300",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "2300",
+        "problem": "pq-ratchets",
+        "returned_points": "460",
+        "total_award_budgets": "6875",
+        "total_awarded": "6875",
+        "total_impact_points": "0",
+        "total_initial_points": "6875",
+        "total_note_points": "75",
+        "total_reserved_points": "0",
+        "total_returned_points": "1360",
+        "transferable": false
+      },
       "awardBudget": "600",
       "initialPaid": "480",
       "impactReserve": "120",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-22-a1fd4b270e0c-136f70e0e79d.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/47696179881",
-      "updatedAt": "2026-12-06T20:24:20.119Z",
+      "updatedAt": "2026-12-06T20:24:24.809Z",
       "commentId": 7464081905,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-21-7e46c1380d21-e4ef0f0c05ce",
