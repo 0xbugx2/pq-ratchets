@@ -15,18 +15,38 @@
       "title": "The keccak24 ratchet is already optimal: a 1,600-AND-per-stage floor for the staged Keccak-f[1600] circuit format",
       "status": "credited",
       "points": "75",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "75",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "75",
+        "points": "75",
+        "problem": "pq-ratchets",
+        "returned_points": "0",
+        "total_award_budgets": "1975",
+        "total_awarded": "1975",
+        "total_impact_points": "0",
+        "total_initial_points": "1975",
+        "total_note_points": "75",
+        "total_reserved_points": "0",
+        "total_returned_points": "380",
+        "transferable": false
+      },
       "awardBudget": "75",
       "initialPaid": "75",
       "impactReserve": "0",
       "reserveReturned": "0",
       "reserveSettled": true,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-8-7dacd419e8b9-7ac7ed5d2fc7",
+        "status": "not-requested"
+      },
       "dependencies": [],
       "report": "reports/pr-8-7dacd419e8b9-7ac7ed5d2fc7.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/47677302611",
-      "updatedAt": "2026-12-06T17:18:18.202Z",
+      "updatedAt": "2026-12-06T17:18:26.423Z",
       "commentId": 7461344143,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-5-d54923c964b2-22af64aaabb8",
