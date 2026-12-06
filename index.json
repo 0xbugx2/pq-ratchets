@@ -15,6 +15,23 @@
       "title": "Lazily reduced, stack-scheduled WHIR fold at 5,235 worst-case EVM gas",
       "status": "credited",
       "points": "700",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "700",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "700",
+        "problem": "pq-ratchets",
+        "returned_points": "140",
+        "total_award_budgets": "2675",
+        "total_awarded": "2675",
+        "total_impact_points": "0",
+        "total_initial_points": "2675",
+        "total_note_points": "75",
+        "total_reserved_points": "0",
+        "total_returned_points": "520",
+        "transferable": false
+      },
       "awardBudget": "700",
       "initialPaid": "560",
       "impactReserve": "140",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-7-0ebc471aa553-0e93a51d0ab0.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/47677382132",
-      "updatedAt": "2026-12-06T17:27:58.412Z",
+      "updatedAt": "2026-12-06T17:28:04.407Z",
       "commentId": 7461355477,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-8-7dacd419e8b9-7ac7ed5d2fc7",
