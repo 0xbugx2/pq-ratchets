@@ -15,6 +15,23 @@
       "title": "A register-blocked 64-point ML-DSA verification kernel at 59,422 worst-case EVM gas",
       "status": "credited",
       "points": "600",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "600",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "600",
+        "problem": "pq-ratchets",
+        "returned_points": "120",
+        "total_award_budgets": "600",
+        "total_awarded": "600",
+        "total_impact_points": "0",
+        "total_initial_points": "600",
+        "total_note_points": "0",
+        "total_reserved_points": "0",
+        "total_returned_points": "120",
+        "transferable": false
+      },
       "awardBudget": "600",
       "initialPaid": "480",
       "impactReserve": "120",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-3-be4ba1b3297f-a0855e42f6b2.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/47670034287",
-      "updatedAt": "2026-12-06T15:59:39.442Z",
+      "updatedAt": "2026-12-06T15:59:43.643Z",
       "commentId": 7459948128,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-1-db1c1324b70c-ab94f0725fa3",
