@@ -15,6 +15,23 @@
       "title": "One shared radix-8 subroutine for the ETHFALCON 512-point forward NTT at 244,330 gas",
       "status": "credited",
       "points": "700",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "3300",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "3300",
+        "problem": "pq-ratchets",
+        "returned_points": "660",
+        "total_award_budgets": "22075",
+        "total_awarded": "22075",
+        "total_impact_points": "0",
+        "total_initial_points": "22075",
+        "total_note_points": "75",
+        "total_reserved_points": "0",
+        "total_returned_points": "4400",
+        "transferable": false
+      },
       "awardBudget": "700",
       "initialPaid": "560",
       "impactReserve": "140",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-73-f3f769dc2525-6456dae1e756.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/47904717485",
-      "updatedAt": "2026-12-07T20:43:09.308Z",
+      "updatedAt": "2026-12-07T20:43:14.411Z",
       "commentId": 7494237424,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-72-99c8a3e94a0a-4bc197488245",
