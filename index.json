@@ -13,13 +13,15 @@
       "evidenceKind": "ratchet",
       "verification": "verified",
       "title": "ML-DSA-44 18-bit unpacker in 5,751 gas: masked multiplications move whole 3-byte chunks, one delta swap reverses them all",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-67-e1ff85295fa9-60e968d82b91"
+      ],
       "report": "reports/pr-70-7c95fd2e534f-bd32ea76d512.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/47904687909",
-      "updatedAt": "2026-12-07T20:06:44.756Z",
+      "updatedAt": "2026-12-07T20:06:50.089Z",
       "commentId": 7494226201,
       "needsResume": true
     },
