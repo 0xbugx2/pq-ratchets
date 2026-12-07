@@ -15,6 +15,23 @@
       "title": "ML-DSA-44 18-bit unpacker in 5,751 gas: masked multiplications move whole 3-byte chunks, one delta swap reverses them all",
       "status": "credited",
       "points": "700",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "2300",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "2300",
+        "problem": "pq-ratchets",
+        "returned_points": "460",
+        "total_award_budgets": "20075",
+        "total_awarded": "20075",
+        "total_impact_points": "0",
+        "total_initial_points": "20075",
+        "total_note_points": "75",
+        "total_reserved_points": "0",
+        "total_returned_points": "4000",
+        "transferable": false
+      },
       "awardBudget": "700",
       "initialPaid": "560",
       "impactReserve": "140",
@@ -35,9 +52,9 @@
       ],
       "report": "reports/pr-70-7c95fd2e534f-bd32ea76d512.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/47904687909",
-      "updatedAt": "2026-12-07T20:13:53.471Z",
+      "updatedAt": "2026-12-07T20:13:59.526Z",
       "commentId": 7494226201,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-69-849c5248db9c-9e86fab85cbf",
