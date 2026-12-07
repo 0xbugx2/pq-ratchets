@@ -15,6 +15,23 @@
       "title": "mldsa-nttinv256-packed-evm: calldata-direct first inverse pass, batched domain check",
       "status": "credited",
       "points": "800",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "800",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "800",
+        "problem": "pq-ratchets",
+        "returned_points": "160",
+        "total_award_budgets": "13275",
+        "total_awarded": "13275",
+        "total_impact_points": "0",
+        "total_initial_points": "13275",
+        "total_note_points": "75",
+        "total_reserved_points": "0",
+        "total_returned_points": "2640",
+        "transferable": false
+      },
       "awardBudget": "800",
       "initialPaid": "640",
       "impactReserve": "160",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-51-e665e5bf0af7-4f72ec1cc90c.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/47805014521",
-      "updatedAt": "2026-12-07T11:06:12.211Z",
+      "updatedAt": "2026-12-07T11:06:17.258Z",
       "commentId": 7479790691,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-50-861beb2b6795-093ab452fc2c",
