@@ -15,6 +15,23 @@
       "title": "Straight-line fused forward NTT for ML-DSA at 34183 gas (mldsa-nttfw256-packed-evm)",
       "status": "credited",
       "points": "300",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "300",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "300",
+        "problem": "pq-ratchets",
+        "returned_points": "60",
+        "total_award_budgets": "12475",
+        "total_awarded": "12475",
+        "total_impact_points": "0",
+        "total_initial_points": "12475",
+        "total_note_points": "75",
+        "total_reserved_points": "0",
+        "total_returned_points": "2480",
+        "transferable": false
+      },
       "awardBudget": "300",
       "initialPaid": "240",
       "impactReserve": "60",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-50-861beb2b6795-093ab452fc2c.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/47797388359",
-      "updatedAt": "2026-12-07T10:26:30.392Z",
+      "updatedAt": "2026-12-07T10:26:35.339Z",
       "commentId": 7478676733,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-36-dc2732c808be-f7e5c3d7c225",
