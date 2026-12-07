@@ -15,6 +15,23 @@
       "title": "A constant-address, word-reversed ML-DSA-44 z decoder at 45,617 worst-case EVM gas",
       "status": "credited",
       "points": "600",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "600",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "600",
+        "problem": "pq-ratchets",
+        "returned_points": "120",
+        "total_award_budgets": "12175",
+        "total_awarded": "12175",
+        "total_impact_points": "0",
+        "total_initial_points": "12175",
+        "total_note_points": "75",
+        "total_reserved_points": "0",
+        "total_returned_points": "2420",
+        "transferable": false
+      },
       "awardBudget": "600",
       "initialPaid": "480",
       "impactReserve": "120",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-36-dc2732c808be-f7e5c3d7c225.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/47796925020",
-      "updatedAt": "2026-12-07T10:17:07.095Z",
+      "updatedAt": "2026-12-07T10:17:12.751Z",
       "commentId": 7478609389,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-48-18ddece862df-329258ea58c6",
