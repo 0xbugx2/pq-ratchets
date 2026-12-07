@@ -15,6 +15,23 @@
       "title": "keccak-f1600-24r-evm: one-shift rho, in-place 25-word state and searched stack schedules at 32,016 exec_gas",
       "status": "credited",
       "points": "600",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "600",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "600",
+        "problem": "pq-ratchets",
+        "returned_points": "120",
+        "total_award_budgets": "14975",
+        "total_awarded": "14975",
+        "total_impact_points": "0",
+        "total_initial_points": "14975",
+        "total_note_points": "75",
+        "total_reserved_points": "0",
+        "total_returned_points": "2980",
+        "transferable": false
+      },
       "awardBudget": "600",
       "initialPaid": "480",
       "impactReserve": "120",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-57-ad5deab98efa-09c620c44872.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/47838014856",
-      "updatedAt": "2026-12-07T14:17:43.196Z",
+      "updatedAt": "2026-12-07T14:17:49.498Z",
       "commentId": 7484537209,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-56-7e93af51045f-78d5c97b704c",
