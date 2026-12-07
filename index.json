@@ -15,6 +15,23 @@
       "title": "Calldata-streamed ETHFALCON normalize at 142,230 gas, term-identical to upstream",
       "status": "credited",
       "points": "700",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "4700",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "4700",
+        "problem": "pq-ratchets",
+        "returned_points": "940",
+        "total_award_budgets": "23475",
+        "total_awarded": "23475",
+        "total_impact_points": "0",
+        "total_initial_points": "23475",
+        "total_note_points": "75",
+        "total_reserved_points": "0",
+        "total_returned_points": "4680",
+        "transferable": false
+      },
       "awardBudget": "700",
       "initialPaid": "560",
       "impactReserve": "140",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-75-f0c1f5c91f6d-a91be8ad12af.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/47904717485",
-      "updatedAt": "2026-12-07T21:01:51.915Z",
+      "updatedAt": "2026-12-07T21:01:57.154Z",
       "commentId": 7494304388,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-74-2139924f3dfd-920d85ebb6f2",
