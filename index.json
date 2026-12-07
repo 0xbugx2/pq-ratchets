@@ -15,6 +15,23 @@
       "title": "GF(2^128) coset-8 MULFIELD fold in 20,166 gas: challenge-bit SIGNEXTEND masks over two packed 128-bit lanes, term-matched to the reference",
       "status": "credited",
       "points": "900",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "1600",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "1600",
+        "problem": "pq-ratchets",
+        "returned_points": "320",
+        "total_award_budgets": "19375",
+        "total_awarded": "19375",
+        "total_impact_points": "0",
+        "total_initial_points": "19375",
+        "total_note_points": "75",
+        "total_reserved_points": "0",
+        "total_returned_points": "3860",
+        "transferable": false
+      },
       "awardBudget": "900",
       "initialPaid": "720",
       "impactReserve": "180",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-69-849c5248db9c-9e86fab85cbf.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/47904687909",
-      "updatedAt": "2026-12-07T20:04:09.252Z",
+      "updatedAt": "2026-12-07T20:04:15.188Z",
       "commentId": 7494099782,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-68-9915e2668c0e-f4fbe99b1242",
