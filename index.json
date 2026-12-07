@@ -15,6 +15,23 @@
       "title": "3-lane SWAR RC scatter, top-aligned 5th column, and zero-POP theta/chi for Keccak-f[1600] 3-round slice at 5,489 gas",
       "status": "credited",
       "points": "600",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "5000",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "5000",
+        "problem": "pq-ratchets",
+        "returned_points": "1000",
+        "total_award_budgets": "10475",
+        "total_awarded": "10475",
+        "total_impact_points": "0",
+        "total_initial_points": "10475",
+        "total_note_points": "75",
+        "total_reserved_points": "0",
+        "total_returned_points": "2080",
+        "transferable": false
+      },
       "awardBudget": "600",
       "initialPaid": "480",
       "impactReserve": "120",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-42-dd613a4be5be-781e32c026f2.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/47756016686",
-      "updatedAt": "2026-12-07T05:33:59.278Z",
+      "updatedAt": "2026-12-07T05:34:03.883Z",
       "commentId": 7472699051,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-41-8e29c4538e42-1af4bb4279b8",
