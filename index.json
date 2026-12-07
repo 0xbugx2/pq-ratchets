@@ -15,6 +15,23 @@
       "title": "Straight-line final pass for the inverse NTT at 38670 gas (mldsa-nttinv256-packed-evm)",
       "status": "credited",
       "points": "500",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "800",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "800",
+        "problem": "pq-ratchets",
+        "returned_points": "160",
+        "total_award_budgets": "13775",
+        "total_awarded": "13775",
+        "total_impact_points": "0",
+        "total_initial_points": "13775",
+        "total_note_points": "75",
+        "total_reserved_points": "0",
+        "total_returned_points": "2740",
+        "transferable": false
+      },
       "awardBudget": "500",
       "initialPaid": "400",
       "impactReserve": "100",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-52-2d78a3a458e5-7c8f13360abd.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/47816332872",
-      "updatedAt": "2026-12-07T12:15:17.471Z",
+      "updatedAt": "2026-12-07T12:15:22.279Z",
       "commentId": 7481432179,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-51-e665e5bf0af7-4f72ec1cc90c",
