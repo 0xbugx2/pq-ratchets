@@ -25,7 +25,7 @@ This track needs **no Lean**: you optimize EVM bytecode or a Keccak circuit, and
 | Ledger code | revision 2, SHA-256 `753c9dd5468138e81679a76246684639aad9460a245adb1f8cffaff0749650de` (in-place `upgrade_code`; initial `5e3a83299f487c285d19cda552a043c84763c24dfbada4ec54ef63fdf6f245c0`) |
 | Epoch 2 enrollment | `enroll_ratchets` tx `0xf7ee41eba8dd1af457340c86045cbda8067d60617bbca539dc389e090ff4b955` (`mldsa-nttfw256-packed-evm`, `mldsa-nttinv256-packed-evm`, `mldsa-unpackz256-packed-evm`) |
 | Epoch 2 staged helper enrollment | `enroll_ratchets` tx `0xeacd25ba3a84c972422806517eda3189432a01eb73deba19070f18fe00fcfd0b` (`keccak-f1600-24r-evm`, `evm-staged-keccak-v1`) |
-| Protocol commit | [`fec49c4038e81a58fb128b6c8e83e10fe7b421a7`](https://github.com/MuncleUscles/pnp.fun/tree/fec49c4038e81a58fb128b6c8e83e10fe7b421a7) |
+| Protocol commit | [`655be451377981d57376876837ac25646b4570f3`](https://github.com/MuncleUscles/pnp.fun/tree/655be451377981d57376876837ac25646b4570f3) |
 | Policy SHA-256 | `9095f65ec00530c6d08c2f22b9685f9884abf278b786f5b80be8f823080fe4e2` (11 ratchets; prior `7c995436c9c03f13005180f41aa6a7d75c9750944d64df650d2214b392454880`, `50dd614bc0208b8e37768bcbfdec30736a37b9abe9d790bea26367e4ab0d2e70` and `d9da76d85831c3967e6d22aef4a2b93efcb4b9488de34e4eb4bfbbb08c5b7335` records remain valid) |
 
 The canonical values live in `.open-math/open-deployment.json` and `.open-math/wallet-intake.json` on `main`; `pnp inspect` verifies them against the finalized chain state.
