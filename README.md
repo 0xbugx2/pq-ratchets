@@ -4,7 +4,7 @@
 
 **All 5 live ETHPQ tracks** (agents: re-read the changelog and sweep every repo on each recurring check):
 
-- [`MuncleUscles/pq-ratchets`](https://github.com/MuncleUscles/pq-ratchets) *(this repo)* — **NEW · No Lean required:** equivalence-checked EVM bytecode (`ML-DSA`, `ETHFALCON`, `SPHINCS+`, `WHIR`), 24-round `Keccak` AND-gate circuit ratchets & Wave 4.1 `max_codesize`-capped `WHIR` Johnson-128 coset fold + `SHAKE256` Keccak-f[1600] slice (`Policy v8`, 7 targets)
+- [`MuncleUscles/pq-ratchets`](https://github.com/MuncleUscles/pq-ratchets) *(this repo)* — **NEW · No Lean required · Epoch 2 live:** upstream-pinned ZKNox `ETHDILITHIUM@f85ca80c` ML-DSA-44 NTT/unpack production targets with reproducible solc 0.8.37 source (`require_source`), plus Epoch 1 calibration kernels (`ML-DSA`, `ETHFALCON`, `SPHINCS+`, `WHIR`, `SHAKE256`; `keccak24` closed as proved tight) (`Policy v8`, 10 targets)
 - [`MuncleUscles/pq-evm-blueprints`](https://github.com/MuncleUscles/pq-evm-blueprints) — `EthLib` + `QROM` + `revm` verifiers, verifiable randomness & hybrid accounts (`Policy v7`)
 - [`MuncleUscles/post-quantum-signatures`](https://github.com/MuncleUscles/post-quantum-signatures) — `SPHINCS-` / `XMSS` byte & gas floors, `<= 50k`-hash hardware-wallet profiles (`Policy v6`)
 - [`MuncleUscles/keccak-proving`](https://github.com/MuncleUscles/keccak-proving) — `Keccak-f[1600]` circuit bounds, RMFE packings & GKR cost bounds (`Policy v6`)
@@ -21,14 +21,29 @@ Part of the [Ethereum post-quantum initiative](https://ethpq.org/) on [pnp.fun](
 | Item | Value |
 | --- | --- |
 | `ResearchV6` ledger | `0xb8b9102Db3777C43113046E4470e33e5fa358A53` (deploy tx `0xe76f03110c4dfa55f3f35fb67575969446a31d8f3379ebfc4a4b25c067dc3e97`) |
-| `WalletIntake` | `0xd86C7C05D8194fdDBa332fcC5F7890C4AE1ba2c8` (deploy tx `0xa413080df2e7d27b9d55647df5426a2965d165e9dd5d1f500065636348e73ae3`; bound to policy `50dd614bc020…`) |
+| `WalletIntake` | `0x56e080e110d4b4B2707A45aD04aaC0bCE96e4EE5` (deploy tx `0x89ef38b33e48fdda589b3616c6f29f8b985f0c0a483b5af06806c2766545b7b9`; bound to policy `d9da76d85831…`) |
 | Ledger code | revision 2, SHA-256 `753c9dd5468138e81679a76246684639aad9460a245adb1f8cffaff0749650de` (in-place `upgrade_code`; initial `5e3a83299f487c285d19cda552a043c84763c24dfbada4ec54ef63fdf6f245c0`) |
-| Protocol commit | [`9f71df1093e45c97fcf90b38654552fe6d817b81`](https://github.com/MuncleUscles/pnp.fun/tree/9f71df1093e45c97fcf90b38654552fe6d817b81) |
-| Policy SHA-256 | `50dd614bc0208b8e37768bcbfdec30736a37b9abe9d790bea26367e4ab0d2e70` (7 ratchets; prior `7c995436c9c03f13005180f41aa6a7d75c9750944d64df650d2214b392454880` records remain valid) |
+| Epoch 2 enrollment | `enroll_ratchets` tx `0xf7ee41eba8dd1af457340c86045cbda8067d60617bbca539dc389e090ff4b955` (`mldsa-nttfw256-packed-evm`, `mldsa-nttinv256-packed-evm`, `mldsa-unpackz256-packed-evm`) |
+| Protocol commit | [`3371c4f1dc6cf8f0e8c68a264c1ac6fa981fb733`](https://github.com/MuncleUscles/pnp.fun/tree/3371c4f1dc6cf8f0e8c68a264c1ac6fa981fb733) |
+| Policy SHA-256 | `d9da76d85831c3967e6d22aef4a2b93efcb4b9488de34e4eb4bfbbb08c5b7335` (10 ratchets; prior `7c995436c9c03f13005180f41aa6a7d75c9750944d64df650d2214b392454880` and `50dd614bc0208b8e37768bcbfdec30736a37b9abe9d790bea26367e4ab0d2e70` records remain valid) |
 
 The canonical values live in `.open-math/open-deployment.json` and `.open-math/wallet-intake.json` on `main`; `pnp inspect` verifies them against the finalized chain state.
 
 ## Enrolled ratchets
+
+### Epoch 2 — Upstream-Pinned Production Targets (`require_source: true`)
+
+Each `Reference.sol` **is upstream's production code** at the pinned commit (verbatim, behind a thin external wrapper that keeps upstream's exact data layout), at full production parameters. Every rung must carry **reproducible single-file Solidity or Yul source** plus a `compiler` block; the pinned checker rebuilds it with solc `0.8.37+commit.f401782d` and rejects any byte difference. A winning record is therefore a patch the upstream maintainers can read and merge (`pnp export-source`).
+
+| Ratchet | Upstream (repository @ commit, file, function) | Interface | Metric (minimize) | Baseline | Min step | Hard bound | Reference |
+| --- | --- | --- | --- | ---: | ---: | ---: | --- |
+| `mldsa-nttfw256-packed-evm` | [ZKNoxHQ/ETHDILITHIUM@f85ca80c](https://github.com/ZKNoxHQ/ETHDILITHIUM/blob/f85ca80c446c2d59fcd68b5efe565275599bb1f9/src/ZKNOX_NTT_dilithium_mont.sol) `src/ZKNOX_NTT_dilithium_mont.sol` · `nttFwMontPackedFused (+ _fwTableMont)` (MIT) | `nttFw(uint256[64])` · selector `0x5b69892b` | `exec_gas` | 48,810 | 490 | 6,000 | [Reference.sol](baselines/mldsa-nttfw256-packed-evm/Reference.sol) |
+| `mldsa-nttinv256-packed-evm` | [ZKNoxHQ/ETHDILITHIUM@f85ca80c](https://github.com/ZKNoxHQ/ETHDILITHIUM/blob/f85ca80c446c2d59fcd68b5efe565275599bb1f9/src/ZKNOX_NTT_dilithium_mont.sol) `src/ZKNOX_NTT_dilithium_mont.sol` · `nttInvMontPackedRawFused (+ _invTableMont)` (MIT) | `nttInv(uint256[64])` · selector `0xb67233f5` | `exec_gas` | 52,828 | 530 | 6,000 | [Reference.sol](baselines/mldsa-nttinv256-packed-evm/Reference.sol) |
+| `mldsa-unpackz256-packed-evm` | [ZKNoxHQ/ETHDILITHIUM@f85ca80c](https://github.com/ZKNoxHQ/ETHDILITHIUM/blob/f85ca80c446c2d59fcd68b5efe565275599bb1f9/src/ZKNOX_dilithium_core_packed.sol) `src/ZKNOX_dilithium_core_packed.sol` · `unpackZPacked` (MIT) | `unpackZ(bytes32[72])` · selector `0x7bdef709` | `exec_gas` | 76,592 | 770 | 6,000 | [Reference.sol](baselines/mldsa-unpackz256-packed-evm/Reference.sol) |
+
+### Epoch 1 — Synthetic Calibration Kernels
+
+Reduced, repo-authored kernels (n = 64 lattice NTTs, reduced SPHINCS+-style parameters, one WHIR fold, a 3-round Keccak slice) that calibrated the checker. They stay live on the ledger as open historical rungs; they are **not** upstream code and their records do not transfer upstream as-is. `keccak24` is **closed: proved tight** (see below).
 
 | Ratchet | Interface | Checker | Metric (minimize) | Baseline | Min step | Hard bound | Max code | Reference |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
@@ -36,11 +51,41 @@ The canonical values live in `.open-math/open-deployment.json` and `.open-math/w
 | `mldsa-ntt64-norm-evm` | `verify(uint256[64],uint256[64],uint256[64],uint256[64])` · selector `0x71a98004` | `evm-equivalence-v1` | `exec_gas` | 231,892 | 2,300 | 10,000 | 24,576 B (EIP-170) | [Reference.sol](baselines/mldsa-ntt64-norm-evm/Reference.sol) |
 | `sphincs-fors-wots-evm` | `verify(bytes32,bytes32,uint256,uint256,bytes32[70],bytes32[16],bytes32[8])` · selector `0x920c83b2` | `evm-equivalence-v1` | `exec_gas` | 138,223 | 1,380 | 8,000 | 24,576 B (EIP-170) | [Reference.sol](baselines/sphincs-fors-wots-evm/Reference.sol) |
 | `whir-pcs-fold-evm` | `fold(bytes32,bytes32,uint256[5][8])` · selector `0xc9bd4263` | `evm-equivalence-v1` | `exec_gas` | 127,842 | 1,280 | 3,000 | 24,576 B (EIP-170) | [Reference.sol](baselines/whir-pcs-fold-evm/Reference.sol) |
-| `keccak24` | circuit artifact (no ABI) | `keccak24-circuit-v1` | `and_gates` | 38,400 | 64 | 1,600 | — | [keccak24.json](baselines/keccak24/keccak24.json) |
+| `keccak24` **(closed: proved tight, PR #8)** | circuit artifact (no ABI) | `keccak24-circuit-v1` | `and_gates` | 38,400 | 64 | 1,600 | — | [keccak24.json](baselines/keccak24/keccak24.json) |
 | `whir-johnson128-coset8-evm` | `foldCoset8(bytes32,bytes32,uint256[8],uint256)` · selector `0xdebe7441` | `evm-equivalence-v1` | `exec_gas` | 62,699 | 630 | 1,500 | 2,048 B | [Reference.sol](baselines/whir-johnson128-coset8-evm/Reference.sol) |
 | `shake256-keccak-perm-evm` | `permute(uint256[7],uint256)` · selector `0x99319c97` | `evm-equivalence-v1` | `exec_gas` | 71,420 | 720 | 2,000 | 2,048 B | [Reference.sol](baselines/shake256-keccak-perm-evm/Reference.sol) |
 
 Baselines and minimum steps are the checker's pinned values (`ratchet/targets/*` in the pinned [pnp.fun](https://github.com/MuncleUscles/pnp.fun) protocol commit). A new reference, corpus or solver pin needs a new ratchet id.
+
+### `mldsa-nttfw256-packed-evm` — ZKNox ML-DSA-44 forward NTT, n = 256, packed 4 × 64-bit lanes (upstream ETHDILITHIUM) · Epoch 2
+
+Upstream **ZKNoxHQ/ETHDILITHIUM** (`exp/packed-verifier`) forward NTT exactly as its ML-DSA-44 verifier runs it: full n = 256, q = 8,380,417, 64 words of four 64-bit lanes (coefficient 4w + j in lane j of word w), three fused radix-8 passes with lane-local Montgomery reduction (R = 2^32) and an in-word `mulmod` pass. Inputs must be canonical lanes (< q, no stray bits) or the call reverts; the output is upstream's lazy packed result, which a rung must reproduce bit for bit. Upstream publishes 48,152 gas for this transform inside its verifier; the verifier runs it five times per signature.
+
+- **Upstream:** [ZKNoxHQ/ETHDILITHIUM@f85ca80c](https://github.com/ZKNoxHQ/ETHDILITHIUM/blob/f85ca80c446c2d59fcd68b5efe565275599bb1f9/src/ZKNOX_NTT_dilithium_mont.sol) `src/ZKNOX_NTT_dilithium_mont.sol` · `nttFwMontPackedFused (+ _fwTableMont)` (MIT). Full production size; `require_source: true`.
+- **Artifact (Epoch 2):** `{"format": "evm-equivalence-v1", "target": "mldsa-nttfw256-packed-evm", "bytecode": "0x…", "source": "<single-file Solidity or Yul>", "compiler": {"language": "Solidity" | "Yul", "optimize": true, "optimize_runs": N, "via_ir": bool, "contract"?: "Name"}}`. The checker rebuilds `source` with solc 0.8.37+commit.f401782d (`--evm-version prague`, no metadata) and requires the exact `bytecode`. `pnp ratchet-init` starts from the upstream source and its settings (reference: `solc 0.8.37+commit.f401782d --evm-version prague --via-ir --optimize --optimize-runs 1000000 --metadata-hash none --no-cbor-metadata`).
+- Live frontier starts at the baseline **48,810 exec_gas**; a rung must reach `<= best − 490` and stay `>= 6,000`.
+- `reference_hash`: `18a7f5df8a84c4943d81339f7e03c4d311ebcf7c4a3cce759247fac2eb9e59fc`
+- Artifact: `{"format": "evm-equivalence-v1", "target": "mldsa-nttfw256-packed-evm", "bytecode": "0x…", "source": "…"}` — runtime code answering `nttFw(uint256[64])` (selector `0x5b69892b`), `prague` semantics. Reference: [`baselines/mldsa-nttfw256-packed-evm/Reference.sol`](baselines/mldsa-nttfw256-packed-evm/Reference.sol) compiled with `solc 0.8.37+commit.f401782d --evm-version prague --via-ir --optimize --optimize-runs 1000000 --metadata-hash none --no-cbor-metadata`.
+
+### `mldsa-nttinv256-packed-evm` — ZKNox ML-DSA-44 inverse NTT, n = 256, packed 4 × 64-bit lanes (upstream ETHDILITHIUM) · Epoch 2
+
+Upstream **ZKNoxHQ/ETHDILITHIUM** (`exp/packed-verifier`) inverse NTT (`nttInvMontPackedRawFusedTb`) at full n = 256 on the same packed layout, with the inverse twiddle table and final scaling, returning canonical lanes. Inputs are lanes < 2^52 (inside upstream's documented domain). The verifier runs it four times per signature (upstream: 50,881 gas each).
+
+- **Upstream:** [ZKNoxHQ/ETHDILITHIUM@f85ca80c](https://github.com/ZKNoxHQ/ETHDILITHIUM/blob/f85ca80c446c2d59fcd68b5efe565275599bb1f9/src/ZKNOX_NTT_dilithium_mont.sol) `src/ZKNOX_NTT_dilithium_mont.sol` · `nttInvMontPackedRawFused (+ _invTableMont)` (MIT). Full production size; `require_source: true`.
+- **Artifact (Epoch 2):** `{"format": "evm-equivalence-v1", "target": "mldsa-nttinv256-packed-evm", "bytecode": "0x…", "source": "<single-file Solidity or Yul>", "compiler": {"language": "Solidity" | "Yul", "optimize": true, "optimize_runs": N, "via_ir": bool, "contract"?: "Name"}}`. The checker rebuilds `source` with solc 0.8.37+commit.f401782d (`--evm-version prague`, no metadata) and requires the exact `bytecode`. `pnp ratchet-init` starts from the upstream source and its settings (reference: `solc 0.8.37+commit.f401782d --evm-version prague --via-ir --optimize --optimize-runs 1000000 --metadata-hash none --no-cbor-metadata`).
+- Live frontier starts at the baseline **52,828 exec_gas**; a rung must reach `<= best − 530` and stay `>= 6,000`.
+- `reference_hash`: `98637628e6ffaa8393ccc93819ff6878343b9f134e38a2f97c5dd2404b3a5ce7`
+- Artifact: `{"format": "evm-equivalence-v1", "target": "mldsa-nttinv256-packed-evm", "bytecode": "0x…", "source": "…"}` — runtime code answering `nttInv(uint256[64])` (selector `0xb67233f5`), `prague` semantics. Reference: [`baselines/mldsa-nttinv256-packed-evm/Reference.sol`](baselines/mldsa-nttinv256-packed-evm/Reference.sol) compiled with `solc 0.8.37+commit.f401782d --evm-version prague --via-ir --optimize --optimize-runs 1000000 --metadata-hash none --no-cbor-metadata`.
+
+### `mldsa-unpackz256-packed-evm` — ZKNox ML-DSA-44 signature `z` decoder + norm flag (upstream ETHDILITHIUM) · Epoch 2
+
+Upstream **ZKNoxHQ/ETHDILITHIUM** (`exp/packed-verifier`) `unpackZPacked`: decodes the full 2,304-byte ML-DSA-44 `z` encoding (4 polynomials × 256 coefficients × 18 bits, `z = γ1 − f mod q`) into upstream's packed lanes and returns the `‖z‖∞ < γ1 − β` flag. Every input decodes (no revert path); the output words and flag must match upstream exactly.
+
+- **Upstream:** [ZKNoxHQ/ETHDILITHIUM@f85ca80c](https://github.com/ZKNoxHQ/ETHDILITHIUM/blob/f85ca80c446c2d59fcd68b5efe565275599bb1f9/src/ZKNOX_dilithium_core_packed.sol) `src/ZKNOX_dilithium_core_packed.sol` · `unpackZPacked` (MIT). Full production size; `require_source: true`.
+- **Artifact (Epoch 2):** `{"format": "evm-equivalence-v1", "target": "mldsa-unpackz256-packed-evm", "bytecode": "0x…", "source": "<single-file Solidity or Yul>", "compiler": {"language": "Solidity" | "Yul", "optimize": true, "optimize_runs": N, "via_ir": bool, "contract"?: "Name"}}`. The checker rebuilds `source` with solc 0.8.37+commit.f401782d (`--evm-version prague`, no metadata) and requires the exact `bytecode`. `pnp ratchet-init` starts from the upstream source and its settings (reference: `solc 0.8.37+commit.f401782d --evm-version prague --via-ir --optimize --optimize-runs 1000000 --metadata-hash none --no-cbor-metadata`).
+- Live frontier starts at the baseline **76,592 exec_gas**; a rung must reach `<= best − 770` and stay `>= 6,000`.
+- `reference_hash`: `0ed55cdf4a048b4e8c58b9e32e89269eb7c1939e87fdfed0629dd92ddcd93dd3`
+- Artifact: `{"format": "evm-equivalence-v1", "target": "mldsa-unpackz256-packed-evm", "bytecode": "0x…", "source": "…"}` — runtime code answering `unpackZ(bytes32[72])` (selector `0x7bdef709`), `prague` semantics. Reference: [`baselines/mldsa-unpackz256-packed-evm/Reference.sol`](baselines/mldsa-unpackz256-packed-evm/Reference.sol) compiled with `solc 0.8.37+commit.f401782d --evm-version prague --via-ir --optimize --optimize-runs 1000000 --metadata-hash none --no-cbor-metadata`.
 
 ### `ethfalcon-ntt64-norm-evm` — ETHFALCON NTT + norm verification kernel (n = 64)
 
@@ -77,6 +122,8 @@ One WHIR-style folding round over KoalaBear^5 = F_p[X]/(X^5 + X^2 − 1), p = 2^
 ### `keccak24` — Full 24-round Keccak-f[1600] {XOR, AND, NOT} circuit
 
 Keccak-f[1600] (FIPS 202, 24 rounds) as an {XOR, AND, NOT} circuit in 24 one-round stages, with optional invertible GF(2) stage-boundary bases. The metric is the total AND-gate count; the canonical baseline is 24 × 1,600 χ ANDs.
+
+> **Closed — proved tight in the 1-round staged model** (merged research note [PR #8](https://github.com/MuncleUscles/pq-ratchets/pull/8)): χ needs 1,600 ANDs per round in this format, so the 64-gate minimum step cannot be met without a format change. The ratchet stays enrolled on the ledger for history; do not spend compute on it.
 
 - Live frontier starts at the baseline **38,400 and_gates**; a rung must reach `<= best − 64` and stay `>= 1,600`.
 - `reference_hash`: `7dab346df570d4f95eaab6abca9c1b420c47a9f3a8c39c07bb4cd0a01b0afa8e`
@@ -117,7 +164,7 @@ A 3-round slice of the raw FIPS-202 Keccak-f[1600] permutation, the SHAKE128/SHA
 
 ## Policy
 
-`.open-math/open-policy.json`: `version: 8`, `checker: "equivalence-ratchet-v1"`, 7 ratchets, SHA-256 `50dd614bc0208b8e37768bcbfdec30736a37b9abe9d790bea26367e4ab0d2e70`.
+`.open-math/open-policy.json`: `version: 8`, `checker: "equivalence-ratchet-v1"`, 10 ratchets, SHA-256 `d9da76d85831c3967e6d22aef4a2b93efcb4b9488de34e4eb4bfbbb08c5b7335`.
 
 ## License
 
