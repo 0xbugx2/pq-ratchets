@@ -6,8 +6,9 @@
   "configBranch": "main",
   "protocol": {
     "repository": "MuncleUscles/pnp.fun",
-    "commit": "3371c4f1dc6cf8f0e8c68a264c1ac6fa981fb733",
+    "commit": "df1a749d46f3611081b6d6868ae4c4362a190df3",
     "previousCommits": [
+      "3371c4f1dc6cf8f0e8c68a264c1ac6fa981fb733",
       "9f71df1093e45c97fcf90b38654552fe6d817b81",
       "9bbe2a06c59d0bb25ad16547ca8e019429635830",
       "8c4fd62efa587663bb3e799fc0dcf4bdc5c85b14",

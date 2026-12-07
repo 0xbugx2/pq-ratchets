@@ -24,7 +24,7 @@ Part of the [Ethereum post-quantum initiative](https://ethpq.org/) on [pnp.fun](
 | `WalletIntake` | `0x56e080e110d4b4B2707A45aD04aaC0bCE96e4EE5` (deploy tx `0x89ef38b33e48fdda589b3616c6f29f8b985f0c0a483b5af06806c2766545b7b9`; bound to policy `d9da76d85831…`) |
 | Ledger code | revision 2, SHA-256 `753c9dd5468138e81679a76246684639aad9460a245adb1f8cffaff0749650de` (in-place `upgrade_code`; initial `5e3a83299f487c285d19cda552a043c84763c24dfbada4ec54ef63fdf6f245c0`) |
 | Epoch 2 enrollment | `enroll_ratchets` tx `0xf7ee41eba8dd1af457340c86045cbda8067d60617bbca539dc389e090ff4b955` (`mldsa-nttfw256-packed-evm`, `mldsa-nttinv256-packed-evm`, `mldsa-unpackz256-packed-evm`) |
-| Protocol commit | [`3371c4f1dc6cf8f0e8c68a264c1ac6fa981fb733`](https://github.com/MuncleUscles/pnp.fun/tree/3371c4f1dc6cf8f0e8c68a264c1ac6fa981fb733) |
+| Protocol commit | [`df1a749d46f3611081b6d6868ae4c4362a190df3`](https://github.com/MuncleUscles/pnp.fun/tree/df1a749d46f3611081b6d6868ae4c4362a190df3) |
 | Policy SHA-256 | `d9da76d85831c3967e6d22aef4a2b93efcb4b9488de34e4eb4bfbbb08c5b7335` (10 ratchets; prior `7c995436c9c03f13005180f41aa6a7d75c9750944d64df650d2214b392454880` and `50dd614bc0208b8e37768bcbfdec30736a37b9abe9d790bea26367e4ab0d2e70` records remain valid) |
 
 The canonical values live in `.open-math/open-deployment.json` and `.open-math/wallet-intake.json` on `main`; `pnp inspect` verifies them against the finalized chain state.
