@@ -15,6 +15,23 @@
       "title": "Shared Gentleman-Sande radix-8 subroutine with fused n^-1 scaling for the ETHFALCON 512-point inverse NTT at 259,793 gas",
       "status": "credited",
       "points": "700",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "4000",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "4000",
+        "problem": "pq-ratchets",
+        "returned_points": "800",
+        "total_award_budgets": "22775",
+        "total_awarded": "22775",
+        "total_impact_points": "0",
+        "total_initial_points": "22775",
+        "total_note_points": "75",
+        "total_reserved_points": "0",
+        "total_returned_points": "4540",
+        "transferable": false
+      },
       "awardBudget": "700",
       "initialPaid": "560",
       "impactReserve": "140",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-74-2139924f3dfd-920d85ebb6f2.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/47904717485",
-      "updatedAt": "2026-12-07T20:52:33.112Z",
+      "updatedAt": "2026-12-07T20:52:38.588Z",
       "commentId": 7494270025,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-73-f3f769dc2525-6456dae1e756",
