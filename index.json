@@ -15,6 +15,23 @@
       "title": "ETHFALCON inverse NTT (n = 512) at 203,986 worst-case gas: in-place Gentleman-Sande butterflies, derived twiddles and store-packed output",
       "status": "credited",
       "points": "600",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "3700",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "3700",
+        "problem": "pq-ratchets",
+        "returned_points": "740",
+        "total_award_budgets": "27775",
+        "total_awarded": "27775",
+        "total_impact_points": "0",
+        "total_initial_points": "27775",
+        "total_note_points": "75",
+        "total_reserved_points": "0",
+        "total_returned_points": "5540",
+        "transferable": false
+      },
       "awardBudget": "600",
       "initialPaid": "480",
       "impactReserve": "120",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-87-aa14ce67c21a-a237bfc5de49.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/47924531178",
-      "updatedAt": "2026-12-07T22:16:14.995Z",
+      "updatedAt": "2026-12-07T22:16:20.424Z",
       "commentId": 7497602399,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-85-3726627c18cb-2fc27f58e8d8",
