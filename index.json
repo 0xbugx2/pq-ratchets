@@ -13,7 +13,7 @@
       "evidenceKind": "ratchet",
       "verification": "verified",
       "title": "ETHFALCON forward NTT (n = 512) in 185,031 gas: slot-and-top butterflies, appended passes, twiddles derived from one entry per block",
-      "status": "submitted",
+      "status": "provisional",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -21,7 +21,7 @@
       ],
       "report": "reports/pr-88-dc563ae3da18-93f180856c6c.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/47942671013",
-      "updatedAt": "2026-12-07T23:21:22.371Z",
+      "updatedAt": "2026-12-07T23:21:28.041Z",
       "commentId": 7499203928,
       "needsResume": true
     },
