@@ -6,8 +6,9 @@
   "configBranch": "main",
   "protocol": {
     "repository": "MuncleUscles/pnp.fun",
-    "commit": "df1a749d46f3611081b6d6868ae4c4362a190df3",
+    "commit": "fec49c4038e81a58fb128b6c8e83e10fe7b421a7",
     "previousCommits": [
+      "df1a749d46f3611081b6d6868ae4c4362a190df3",
       "3371c4f1dc6cf8f0e8c68a264c1ac6fa981fb733",
       "9f71df1093e45c97fcf90b38654552fe6d817b81",
       "9bbe2a06c59d0bb25ad16547ca8e019429635830",
@@ -18,6 +19,6 @@
   },
   "policy": {
     "path": ".open-math/open-policy.json",
-    "sha256": "d9da76d85831c3967e6d22aef4a2b93efcb4b9488de34e4eb4bfbbb08c5b7335"
+    "sha256": "9095f65ec00530c6d08c2f22b9685f9884abf278b786f5b80be8f823080fe4e2"
   }
 }

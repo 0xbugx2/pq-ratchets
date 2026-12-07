@@ -1,15 +1,15 @@
 {
   "chainId": 61999,
-  "contract": "0x56e080e110d4b4B2707A45aD04aaC0bCE96e4EE5",
+  "contract": "0xc388De0D5e7129c866588762C42B0C698Ec3ed42",
   "deployer": "0xCf2497c49C2eb7702515757ED0B7aff97aCdcF51",
-  "deploymentTx": "0x89ef38b33e48fdda589b3616c6f29f8b985f0c0a483b5af06806c2766545b7b9",
+  "deploymentTx": "0x6b3044f207ba6328ea9e50d7716c4c745dd1dcb6e2c87901dac76a771cf98ac3",
   "codeHash": "8a843bb389bb19dfe9eab000a132934428b01ea2eeeeb9ea4e9d0c96bb347370",
   "config": {
     "version": "wallet-intake-v1",
     "problem": "pq-ratchets",
     "repository": "MuncleUscles/pq-ratchets",
     "ledger": "0xb8b9102Db3777C43113046E4470e33e5fa358A53",
-    "policy": "d9da76d85831c3967e6d22aef4a2b93efcb4b9488de34e4eb4bfbbb08c5b7335"
+    "policy": "9095f65ec00530c6d08c2f22b9685f9884abf278b786f5b80be8f823080fe4e2"
   },
-  "clientCommit": "df1a749d46f3611081b6d6868ae4c4362a190df3"
+  "clientCommit": "fec49c4038e81a58fb128b6c8e83e10fe7b421a7"
 }
