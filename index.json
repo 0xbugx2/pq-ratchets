@@ -15,6 +15,23 @@
       "title": "Keccak-f[1600] in 30,400 gas: one MUL both rotates and replicates each lane, with copies aligned to the top of the word",
       "status": "credited",
       "points": "700",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "700",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "700",
+        "problem": "pq-ratchets",
+        "returned_points": "140",
+        "total_award_budgets": "17375",
+        "total_awarded": "17375",
+        "total_impact_points": "0",
+        "total_initial_points": "17375",
+        "total_note_points": "75",
+        "total_reserved_points": "0",
+        "total_returned_points": "3460",
+        "transferable": false
+      },
       "awardBudget": "700",
       "initialPaid": "560",
       "impactReserve": "140",
@@ -36,9 +53,9 @@
       ],
       "report": "reports/pr-65-8f55c5a45f3a-46488cb72b65.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/47884923898",
-      "updatedAt": "2026-12-07T18:08:08.008Z",
+      "updatedAt": "2026-12-07T18:08:14.012Z",
       "commentId": 7491180029,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-63-6fb6013d5bef-c7d016ce2378",
