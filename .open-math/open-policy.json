@@ -11,7 +11,7 @@
     "Quot.sound"
   ],
   "admission": "open",
-  "notes": "Policy v8 equivalence-ratchet-v1: contributions are ratchet artifacts checked in the pinned isolated ratchet image (evm-equivalence-v1, keccak24-circuit-v1); no Lean proof is required or accepted. Wave 4.1 EVM targets also pin max_codesize, a runtime-bytecode cap that blocks straight-line unrolling. The ResearchV6 contract alone enforces the hard bound, the minimum step and the frontier. At most one credited research note per GitHub account; splitting one improvement into sequential rungs earns nothing after the first installment.",
+  "notes": "Policy v8 equivalence-ratchet-v1: contributions are ratchet artifacts checked in the pinned isolated ratchet image (evm-equivalence-v1, keccak24-circuit-v1, evm-staged-keccak-v1); no Lean proof is required or accepted. Wave 4.1 EVM targets also pin max_codesize, a runtime-bytecode cap that blocks straight-line unrolling. Epoch 2 targets set require_source; evm-staged-keccak-v1 artifacts also carry stage cut invariants that the checker proves by CaDiCaL and Z3. The ResearchV6 contract alone enforces the hard bound, the minimum step and the frontier. At most one credited research note per GitHub account; splitting one improvement into sequential rungs earns nothing after the first installment.",
   "mathlib": {
     "repository": "leanprover-community/mathlib4",
     "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
@@ -139,6 +139,16 @@
       "hard_bound": 6000,
       "checker": "evm-equivalence-v1",
       "reference_hash": "0ed55cdf4a048b4e8c58b9e32e89269eb7c1939e87fdfed0629dd92ddcd93dd3"
+    },
+    {
+      "id": "keccak-f1600-24r-evm",
+      "metric": "exec_gas",
+      "direction": "minimize",
+      "baseline_value": 40948,
+      "min_step_delta": 410,
+      "hard_bound": 12000,
+      "checker": "evm-staged-keccak-v1",
+      "reference_hash": "e5607ab76d300a6fba3759e0adc870f3d6bf2466ba3c3dee7d6f38ce6000ce80"
     }
   ]
 }

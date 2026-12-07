@@ -55,6 +55,25 @@ cases.append(('upstream Reference.sol + reference compiler', '0x' + sourced_refe
     {'source': sourced_text, 'compiler': sourced_compiler}))
 cases.append(('reference bytecode without source', '0x' + sourced_reference, False, sourced_id, sourced_ratchet, 'source',
     {'compiler': sourced_compiler}))
+# The staged Epoch 2 helper (evm-staged-keccak-v1): upstream's generator (Reference.py, Python3) must rebuild the
+# pinned 24-round bytecode, and its reference cut invariants must be proved stage by stage at the 40,948-gas
+# baseline; the same artifact without `source` must be rejected before any proof runs.
+staged_id = 'keccak-f1600-24r-evm'
+staged_ratchet = next(r for r in policy['ratchets'] if r['id'] == staged_id)
+staged_dir = problem / 'baselines' / staged_id
+staged_target = json.loads((staged_dir / 'target.json').read_text())
+assert staged_target['checker'] == 'evm-staged-keccak-v1' and staged_target.get('require_source') is True, staged_id
+staged_ref = staged_target['reference']
+staged_reference = (staged_dir / staged_ref['file']).read_text().strip().lower()
+staged_reference = staged_reference[2:] if staged_reference.startswith('0x') else staged_reference
+assert hashlib.sha256(bytes.fromhex(staged_reference)).hexdigest() == staged_ref['sha256'], 'staged reference bytecode differs from its pin'
+staged_cuts_bytes = (staged_dir / staged_ref['cuts']).read_bytes()
+assert hashlib.sha256(staged_cuts_bytes).hexdigest() == staged_ref['cuts_sha256'], 'staged reference cuts differ from their pin'
+staged_extra = {'format': 'evm-staged-keccak-v1', 'cuts': json.loads(staged_cuts_bytes), 'compiler': staged_ref['compiler']}
+assert staged_extra['compiler'] == {'language': 'Python3'}, staged_extra['compiler']
+cases.append(('upstream Reference.py generator + reference cuts', '0x' + staged_reference, True, staged_id, staged_ratchet, None,
+    {**staged_extra, 'source': (staged_dir / staged_ref['source']).read_text()}))
+cases.append(('staged reference without source', '0x' + staged_reference, False, staged_id, staged_ratchet, 'source', staged_extra))
 with tempfile.TemporaryDirectory() as work:
     for case in cases:
         label, code, expected = case[:3]
