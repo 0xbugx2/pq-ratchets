@@ -109,6 +109,36 @@
       "hard_bound": 2000,
       "checker": "evm-equivalence-v1",
       "reference_hash": "5516116a28a129498cc84856b04005d8b955683dd128bc33b4a32db99bf5a3d3"
+    },
+    {
+      "id": "mldsa-nttfw256-packed-evm",
+      "metric": "exec_gas",
+      "direction": "minimize",
+      "baseline_value": 48810,
+      "min_step_delta": 490,
+      "hard_bound": 6000,
+      "checker": "evm-equivalence-v1",
+      "reference_hash": "18a7f5df8a84c4943d81339f7e03c4d311ebcf7c4a3cce759247fac2eb9e59fc"
+    },
+    {
+      "id": "mldsa-nttinv256-packed-evm",
+      "metric": "exec_gas",
+      "direction": "minimize",
+      "baseline_value": 52828,
+      "min_step_delta": 530,
+      "hard_bound": 6000,
+      "checker": "evm-equivalence-v1",
+      "reference_hash": "98637628e6ffaa8393ccc93819ff6878343b9f134e38a2f97c5dd2404b3a5ce7"
+    },
+    {
+      "id": "mldsa-unpackz256-packed-evm",
+      "metric": "exec_gas",
+      "direction": "minimize",
+      "baseline_value": 76592,
+      "min_step_delta": 770,
+      "hard_bound": 6000,
+      "checker": "evm-equivalence-v1",
+      "reference_hash": "0ed55cdf4a048b4e8c58b9e32e89269eb7c1939e87fdfed0629dd92ddcd93dd3"
     }
   ]
 }

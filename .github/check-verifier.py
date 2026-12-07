@@ -1,6 +1,6 @@
 """Run one accepted and one rejected ratchet artifact through the trusted production checker."""
 from pathlib import Path
-import hashlib, json, os, subprocess, sys, tempfile
+import hashlib, json, os, re, subprocess, sys, tempfile
 problem = Path(sys.argv[1]).resolve()
 config = json.loads((problem / '.open-math/open.json').read_text())
 policy_bytes = (problem / config['policy']['path']).read_bytes()
@@ -34,21 +34,43 @@ assert hashlib.sha256(bytes.fromhex(capped_reference)).hexdigest() == capped_tar
 assert len(capped_reference) // 2 <= cap, (capped_id, cap)
 oversized = '0x' + capped_reference + '00' * (cap + 1 - len(capped_reference) // 2)
 cases.append(('max_codesize+1 padded reference', oversized, False, capped_id, capped_ratchet, 'max_codesize'))
+# Epoch 2 targets pin `require_source`: the checker rebuilds `source` with solc 0.8.37+commit.f401782d
+# and rejects any byte difference. The upstream Reference.sol under the target's own compiler settings
+# must be accepted at its baseline; the same bytecode without `source` must be rejected.
+sourced_id = 'mldsa-unpackz256-packed-evm'
+sourced_ratchet = next(r for r in policy['ratchets'] if r['id'] == sourced_id)
+sourced_target = json.loads((problem / 'baselines' / sourced_id / 'target.json').read_text())
+assert sourced_target.get('require_source') is True, sourced_id
+sourced_reference = (problem / 'baselines' / sourced_id / sourced_target['reference']['file']).read_text().strip().lower()
+sourced_reference = sourced_reference[2:] if sourced_reference.startswith('0x') else sourced_reference
+assert hashlib.sha256(bytes.fromhex(sourced_reference)).hexdigest() == sourced_target['reference']['sha256'], 'sourced reference bytecode differs from its pin'
+sourced_text = (problem / 'baselines' / sourced_id / sourced_target['reference']['source']).read_text()
+command = sourced_target['reference']['compiler']
+assert '0.8.37+commit.f401782d' in command, command
+runs = re.search(r'--optimize-runs (\d+)', command)
+sourced_compiler = {'language': 'Yul' if sourced_target['reference']['source'].lower().endswith('.yul') else 'Solidity',
+    'optimize': re.search(r'--optimize\b', command) is not None, 'optimize_runs': int(runs.group(1)) if runs else 200,
+    'via_ir': re.search(r'--via-ir\b', command) is not None}
+cases.append(('upstream Reference.sol + reference compiler', '0x' + sourced_reference, True, sourced_id, sourced_ratchet, None,
+    {'source': sourced_text, 'compiler': sourced_compiler}))
+cases.append(('reference bytecode without source', '0x' + sourced_reference, False, sourced_id, sourced_ratchet, 'source',
+    {'compiler': sourced_compiler}))
 with tempfile.TemporaryDirectory() as work:
     for case in cases:
         label, code, expected = case[:3]
-        case_target, case_ratchet, must_mention = case[3:] if len(case) > 3 else (target_id, ratchet, None)
+        case_target, case_ratchet, must_mention = case[3:6] if len(case) > 3 else (target_id, ratchet, None)
+        extra = case[6] if len(case) > 6 else {}
         cfg = Path(work) / 'ratchet.json'
         cfg.write_text(json.dumps(case_ratchet))
         artifact = Path(work) / 'artifact.json'
-        artifact.write_text(json.dumps({'format': 'evm-equivalence-v1', 'target': case_target, 'bytecode': code}) + '\n')
+        artifact.write_text(json.dumps({'format': 'evm-equivalence-v1', 'target': case_target, 'bytecode': code, **extra}) + '\n')
         result = subprocess.run([sys.executable, '-B', 'scripts/verify_ratchet.py', '--checker', case_ratchet['checker'],
             '--artifact', str(artifact), '--ratchet-config', str(cfg)], capture_output=True, text=True, timeout=1600)
         report = json.loads(result.stdout)
         assert report['production_verified'] is expected and result.returncode == (0 if expected else 1), (label, report, result.stderr[-2000:])
         if expected:
-            assert report['image'] == image and report['ratchet']['metric_value'] == ratchet['baseline_value'], report
-            print(target_id, label, 'accepted by the isolated checker at', report['ratchet']['metric_value'], ratchet['metric'])
+            assert report['image'] == image and report['ratchet']['metric_value'] == case_ratchet['baseline_value'], report
+            print(case_target, label, 'accepted by the isolated checker at', report['ratchet']['metric_value'], case_ratchet['metric'])
         else:
             assert must_mention is None or must_mention in report['error'], (label, report)
             print(case_target, label, 'rejected:', report['error'][:300])
