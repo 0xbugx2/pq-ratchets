@@ -15,13 +15,30 @@
       "title": "Compiler optimizer-run sensitivity of the pinned ML-DSA-44 unpackZ ratchet",
       "status": "rejected",
       "points": "0",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "0",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "0",
+        "problem": "pq-ratchets",
+        "returned_points": "0",
+        "total_award_budgets": "11575",
+        "total_awarded": "11575",
+        "total_impact_points": "0",
+        "total_initial_points": "11575",
+        "total_note_points": "75",
+        "total_reserved_points": "0",
+        "total_returned_points": "2300",
+        "transferable": false
+      },
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-48-18ddece862df-329258ea58c6.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/47788133915",
-      "updatedAt": "2026-12-07T09:24:25.521Z",
+      "updatedAt": "2026-12-07T09:24:30.718Z",
       "commentId": 7477239790,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-47-b3482a912bfb-33c5e64089c9",
