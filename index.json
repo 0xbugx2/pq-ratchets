@@ -15,6 +15,23 @@
       "title": "Keccak-f[1600] in 29,558 gas: zero-gap memory slots make every re-replicating load a free clean load",
       "status": "credited",
       "points": "600",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "1200",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "1200",
+        "problem": "pq-ratchets",
+        "returned_points": "240",
+        "total_award_budgets": "18475",
+        "total_awarded": "18475",
+        "total_impact_points": "0",
+        "total_initial_points": "18475",
+        "total_note_points": "75",
+        "total_reserved_points": "0",
+        "total_returned_points": "3680",
+        "transferable": false
+      },
       "awardBudget": "600",
       "initialPaid": "480",
       "impactReserve": "120",
@@ -37,9 +54,9 @@
       ],
       "report": "reports/pr-68-9915e2668c0e-f4fbe99b1242.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/47898070292",
-      "updatedAt": "2026-12-07T19:22:39.481Z",
+      "updatedAt": "2026-12-07T19:22:44.378Z",
       "commentId": 7493049558,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-67-e1ff85295fa9-60e968d82b91",
