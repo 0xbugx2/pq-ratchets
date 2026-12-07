@@ -20,7 +20,7 @@
     {
       "prefix": "EthLib",
       "repository": "ethereum/EthLib",
-      "commit": "212d502f4cdecf59985e427a7c31e5a623be5416"
+      "commit": "7e6e4b9152463e04e21d1597bcfcd17cd3ca823c"
     },
     {
       "prefix": "VCVio",
@@ -36,6 +36,26 @@
       "prefix": "PolyFun",
       "repository": "Verified-zkEVM/PolyFun",
       "commit": "7f64d8b21a0e52d5f84b1a9477e9e65e44edf429"
+    },
+    {
+      "prefix": "CompPoly",
+      "repository": "Verified-zkEVM/CompPoly",
+      "commit": "afb9b1363984a70f10e24bd597f6ff40ebc8afbb"
+    },
+    {
+      "prefix": "LeanVM",
+      "repository": "leanEthereum/leanVM",
+      "commit": "b813e6792f81be77b6b6bef8baae539a0426fe48"
+    },
+    {
+      "prefix": "OptimalOTS",
+      "repository": "leanEthereum/ots.golf-dev",
+      "commit": "8b140a99afa5b3e0bc785ab202c7b0a9c1f7fe7c"
+    },
+    {
+      "prefix": "RiscvZkvm",
+      "repository": "Verified-zkEVM/riscv-zkvm",
+      "commit": "b878729f3e58629819283635240d021b5f6c21ac"
     }
   ],
   "checker": "equivalence-ratchet-v1",
@@ -149,6 +169,76 @@
       "hard_bound": 12000,
       "checker": "evm-staged-keccak-v1",
       "reference_hash": "e5607ab76d300a6fba3759e0adc870f3d6bf2466ba3c3dee7d6f38ce6000ce80"
+    },
+    {
+      "id": "ethfalcon-nttfw512-evm",
+      "metric": "exec_gas",
+      "direction": "minimize",
+      "baseline_value": 555221,
+      "min_step_delta": 5550,
+      "hard_bound": 12000,
+      "checker": "evm-equivalence-v1",
+      "reference_hash": "7173be32fe5bd1aa118a9ba2d73b7ac775dc102f40dda2572b7b6b08e053180d"
+    },
+    {
+      "id": "ethfalcon-nttinv512-evm",
+      "metric": "exec_gas",
+      "direction": "minimize",
+      "baseline_value": 590382,
+      "min_step_delta": 5900,
+      "hard_bound": 12000,
+      "checker": "evm-equivalence-v1",
+      "reference_hash": "84660df9d73d8d65db61283d667ad06794c8c2efa3580f903d3442b5fc6a7ddf"
+    },
+    {
+      "id": "ethfalcon-normalize512-evm",
+      "metric": "exec_gas",
+      "direction": "minimize",
+      "baseline_value": 301812,
+      "min_step_delta": 3000,
+      "hard_bound": 4000,
+      "checker": "evm-equivalence-v1",
+      "reference_hash": "99c5dfc041b2722d803f5b09a537da8b41e31314556b12ce9bc8b03cded1593c"
+    },
+    {
+      "id": "ethdilithium-nttfw256-evm",
+      "metric": "exec_gas",
+      "direction": "minimize",
+      "baseline_value": 265723,
+      "min_step_delta": 2650,
+      "hard_bound": 6000,
+      "checker": "evm-equivalence-v1",
+      "reference_hash": "09c71645dcc0a978df77f7ad7024c94e3bdd63ee92d2b54803b741e64a7ce010"
+    },
+    {
+      "id": "ethdilithium-nttinv256-evm",
+      "metric": "exec_gas",
+      "direction": "minimize",
+      "baseline_value": 281604,
+      "min_step_delta": 2800,
+      "hard_bound": 6000,
+      "checker": "evm-equivalence-v1",
+      "reference_hash": "333a44e50123956e1e2f2001fe379262c88e0af910d33c1bd749045d1a229282"
+    },
+    {
+      "id": "ethdilithium-bitunpack-evm",
+      "metric": "exec_gas",
+      "direction": "minimize",
+      "baseline_value": 142586,
+      "min_step_delta": 1450,
+      "hard_bound": 2500,
+      "checker": "evm-equivalence-v1",
+      "reference_hash": "8f9b9f40c7b9459537eb50a65cf78283da752c6cd896238bf351e128247ab97d"
+    },
+    {
+      "id": "leanpcs-gf128-mulfield-coset8-evm",
+      "metric": "exec_gas",
+      "direction": "minimize",
+      "baseline_value": 161193,
+      "min_step_delta": 1600,
+      "hard_bound": 3000,
+      "checker": "evm-equivalence-v1",
+      "reference_hash": "3f4bcac282d3e15c1923d9ebf4ff39a1c634d3b379bebbcfbfd06653b8b5da53"
     }
   ]
 }
