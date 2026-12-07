@@ -15,6 +15,23 @@
       "title": "Keccak-f[1600] in 31,233 gas by carrying chi outputs on the stack between rounds",
       "status": "credited",
       "points": "300",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "300",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "300",
+        "problem": "pq-ratchets",
+        "returned_points": "60",
+        "total_award_budgets": "15275",
+        "total_awarded": "15275",
+        "total_impact_points": "0",
+        "total_initial_points": "15275",
+        "total_note_points": "75",
+        "total_reserved_points": "0",
+        "total_returned_points": "3040",
+        "transferable": false
+      },
       "awardBudget": "300",
       "initialPaid": "240",
       "impactReserve": "60",
@@ -35,9 +52,9 @@
       ],
       "report": "reports/pr-58-79ffe1e2dd61-0550badd5a27.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/47847928713",
-      "updatedAt": "2026-12-07T15:05:49.713Z",
+      "updatedAt": "2026-12-07T15:05:55.346Z",
       "commentId": 7485920227,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-57-ad5deab98efa-09c620c44872",
