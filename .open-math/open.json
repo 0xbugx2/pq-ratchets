@@ -6,20 +6,20 @@
   "configBranch": "main",
   "protocol": {
     "repository": "MuncleUscles/pnp.fun",
-    "commit": "655be451377981d57376876837ac25646b4570f3",
+    "commit": "47db91f27e8b8b750ddd44c251fd1539e3932a6a",
     "previousCommits": [
+      "655be451377981d57376876837ac25646b4570f3",
       "fec49c4038e81a58fb128b6c8e83e10fe7b421a7",
       "df1a749d46f3611081b6d6868ae4c4362a190df3",
       "3371c4f1dc6cf8f0e8c68a264c1ac6fa981fb733",
       "9f71df1093e45c97fcf90b38654552fe6d817b81",
       "9bbe2a06c59d0bb25ad16547ca8e019429635830",
       "8c4fd62efa587663bb3e799fc0dcf4bdc5c85b14",
-      "414524c6e334cacc0b1a6bb6d217f30c7dcdf7b0",
-      "11c456fe15c41d22fbd4ea4026db1837b20af776"
+      "414524c6e334cacc0b1a6bb6d217f30c7dcdf7b0"
     ]
   },
   "policy": {
     "path": ".open-math/open-policy.json",
-    "sha256": "9095f65ec00530c6d08c2f22b9685f9884abf278b786f5b80be8f823080fe4e2"
+    "sha256": "11eaef9de9be0dc46df03d789285272bbecdf3dbe7ab9c8e1b742ef3651c0fb8"
   }
 }

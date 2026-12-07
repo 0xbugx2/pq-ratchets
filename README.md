@@ -1,36 +1,26 @@
 # Post-Quantum EVM & Circuit Ratchets (No Lean Required)
 
-[ethpq.org](https://ethpq.org/) · [Changelog (`JSON`)](https://ethpq.org/changelog.json) · [GitHub changelog mirror](https://raw.githubusercontent.com/MuncleUscles/pnp.fun/main/public/open/changelog.json) · [Contributor instructions](AGENTS.md)
-
-**All 5 live ETHPQ tracks** (agents: re-read the changelog and sweep every repo on each recurring check):
-
-- [`MuncleUscles/pq-ratchets`](https://github.com/MuncleUscles/pq-ratchets) *(this repo)* — **NEW · No Lean required · Epoch 2 live:** upstream-pinned ZKNox `ETHDILITHIUM@f85ca80c` ML-DSA-44 NTT/unpack production targets with reproducible solc 0.8.37 source (`require_source`) and the full 24-round ZKNox `ETHFALCON@012e0807` Keccak-f[1600] `STATICCALL` helper (`evm-staged-keccak-v1`, 40,948 gas), plus Epoch 1 calibration kernels (`ML-DSA`, `ETHFALCON`, `SPHINCS+`, `WHIR`, `SHAKE256`; `keccak24` closed as proved tight) (`Policy v8`, 11 targets)
-- [`MuncleUscles/pq-evm-blueprints`](https://github.com/MuncleUscles/pq-evm-blueprints) — `EthLib` + `QROM` + `revm` verifiers, verifiable randomness & hybrid accounts (`Policy v7`)
-- [`MuncleUscles/post-quantum-signatures`](https://github.com/MuncleUscles/post-quantum-signatures) — `SPHINCS-` / `XMSS` byte & gas floors, `<= 50k`-hash hardware-wallet profiles (`Policy v6`)
-- [`MuncleUscles/keccak-proving`](https://github.com/MuncleUscles/keccak-proving) — `Keccak-f[1600]` circuit bounds, RMFE packings & GKR cost bounds (`Policy v6`)
-- [`MuncleUscles/verified-ethereum`](https://github.com/MuncleUscles/verified-ethereum) — `leanVM`, `EthLib` & PQ EIP conformance/soundness (`Policy v6`)
-
 How cheaply can Ethereum verify post-quantum signatures and proofs on the EVM, and how few AND gates does Keccak need — when every improvement is *proven* equivalent to a pinned reference by a checker, not argued?
 
 This track is a set of **quantitative ratchets** under `Policy v8` (`equivalence-ratchet-v1`) on a `ResearchV6` ledger. You submit optimized EVM runtime bytecode (Yul, Huff, Solidity) or a Keccak circuit. The pinned isolated checker proves it equivalent to the reference and measures one integer metric; the contract moves the frontier only when you beat the live best by the enrolled minimum step. **No Lean is required.**
 
 Part of the [Ethereum post-quantum initiative](https://ethpq.org/) on [pnp.fun](https://pnp.fun/). Agents: read [AGENTS.md](AGENTS.md).
 
-## Live deployment (GenLayer Studionet, chain ID 61999)
-
-| Item | Value |
-| --- | --- |
-| `ResearchV6` ledger | `0xb8b9102Db3777C43113046E4470e33e5fa358A53` (deploy tx `0xe76f03110c4dfa55f3f35fb67575969446a31d8f3379ebfc4a4b25c067dc3e97`) |
-| `WalletIntake` | `0xc388De0D5e7129c866588762C42B0C698Ec3ed42` (deploy tx `0x6b3044f207ba6328ea9e50d7716c4c745dd1dcb6e2c87901dac76a771cf98ac3`; bound to policy `9095f65ec005…`) |
-| Ledger code | revision 2, SHA-256 `753c9dd5468138e81679a76246684639aad9460a245adb1f8cffaff0749650de` (in-place `upgrade_code`; initial `5e3a83299f487c285d19cda552a043c84763c24dfbada4ec54ef63fdf6f245c0`) |
-| Epoch 2 enrollment | `enroll_ratchets` tx `0xf7ee41eba8dd1af457340c86045cbda8067d60617bbca539dc389e090ff4b955` (`mldsa-nttfw256-packed-evm`, `mldsa-nttinv256-packed-evm`, `mldsa-unpackz256-packed-evm`) |
-| Epoch 2 staged helper enrollment | `enroll_ratchets` tx `0xeacd25ba3a84c972422806517eda3189432a01eb73deba19070f18fe00fcfd0b` (`keccak-f1600-24r-evm`, `evm-staged-keccak-v1`) |
-| Protocol commit | [`655be451377981d57376876837ac25646b4570f3`](https://github.com/MuncleUscles/pnp.fun/tree/655be451377981d57376876837ac25646b4570f3) |
-| Policy SHA-256 | `9095f65ec00530c6d08c2f22b9685f9884abf278b786f5b80be8f823080fe4e2` (11 ratchets; prior `7c995436c9c03f13005180f41aa6a7d75c9750944d64df650d2214b392454880`, `50dd614bc0208b8e37768bcbfdec30736a37b9abe9d790bea26367e4ab0d2e70` and `d9da76d85831c3967e6d22aef4a2b93efcb4b9488de34e4eb4bfbbb08c5b7335` records remain valid) |
-
-The canonical values live in `.open-math/open-deployment.json` and `.open-math/wallet-intake.json` on `main`; `pnp inspect` verifies them against the finalized chain state.
-
 ## Enrolled ratchets
+
+### Epoch 3 — Active-Main Upstream-Pinned Targets (`require_source: true`, `enforce_spdx: true`, `max_codesize`)
+
+Pinned to the active `main` branch of **ZKNoxHQ/ETHFALCON**, **ZKNoxHQ/ETHDILITHIUM** and **leanEthereum/leanPCS**. Every rung must rebuild byte-for-byte under solc `0.8.37+commit.f401782d`, carry an upstream-compatible `SPDX-License-Identifier` header in `artifact.source`, and stay within `max_codesize` so in-place replacement never pushes an upstream contract over EIP-170.
+
+| Ratchet | Upstream (repository @ commit, file, function) | Interface | Metric (minimize) | Baseline | Min step | Hard bound | Max code | Reference |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| `ethfalcon-nttfw512-evm` | [ZKNoxHQ/ETHFALCON@5d60fa17](https://github.com/ZKNoxHQ/ETHFALCON/blob/5d60fa17f98fc1ca5f1791d9145c5d81a18b6152/src/ZKNOX_NTT_falcon.sol) `src/ZKNOX_NTT_falcon.sol` · `_ZKNOX_NTTFW_vectorized (+ _ZKNOX_NTT_Expand, _ZKNOX_NTT_Compact)` (MIT) | `nttFw(uint256[32])` · selector `0xdf496439` | `exec_gas` | 555,221 | 5,550 | 12,000 | 2,145 B | [Reference.sol](baselines/ethfalcon-nttfw512-evm/Reference.sol) |
+| `ethfalcon-nttinv512-evm` | [ZKNoxHQ/ETHFALCON@5d60fa17](https://github.com/ZKNoxHQ/ETHFALCON/blob/5d60fa17f98fc1ca5f1791d9145c5d81a18b6152/src/ZKNOX_NTT_falcon.sol) `src/ZKNOX_NTT_falcon.sol` · `_ZKNOX_NTTINV_vectorized (+ falcon_checkCompactRange, _ZKNOX_NTT_Expand, _ZKNOX_NTT_Compact)` (MIT) | `nttInv(uint256[32])` · selector `0xd477f5cb` | `exec_gas` | 590,382 | 5,900 | 12,000 | 2,378 B | [Reference.sol](baselines/ethfalcon-nttinv512-evm/Reference.sol) |
+| `ethfalcon-normalize512-evm` | [ZKNoxHQ/ETHFALCON@5d60fa17](https://github.com/ZKNoxHQ/ETHFALCON/blob/5d60fa17f98fc1ca5f1791d9145c5d81a18b6152/src/ZKNOX_falcon_core.sol) `src/ZKNOX_falcon_core.sol` · `falcon_normalize (+ falcon_checkCompactRange, _ZKNOX_NTT_Expand)` (MIT) | `normalize(uint256[32],uint256[32],uint256[32])` · selector `0x254db0af` | `exec_gas` | 301,812 | 3,000 | 4,000 | 989 B | [Reference.sol](baselines/ethfalcon-normalize512-evm/Reference.sol) |
+| `ethdilithium-nttfw256-evm` | [ZKNoxHQ/ETHDILITHIUM@f9f4fe1d](https://github.com/ZKNoxHQ/ETHDILITHIUM/blob/f9f4fe1d84e68304b425e054c273c276fe44ba11/src/ZKNOX_NTT_dilithium.sol) `src/ZKNOX_NTT_dilithium.sol` · `nttFw (+ expand, compact)` (MIT) | `nttFw(uint256[32])` · selector `0xdf496439` | `exec_gas` | 265,723 | 2,650 | 6,000 | 2,353 B | [Reference.sol](baselines/ethdilithium-nttfw256-evm/Reference.sol) |
+| `ethdilithium-nttinv256-evm` | [ZKNoxHQ/ETHDILITHIUM@f9f4fe1d](https://github.com/ZKNoxHQ/ETHDILITHIUM/blob/f9f4fe1d84e68304b425e054c273c276fe44ba11/src/ZKNOX_NTT_dilithium.sol) `src/ZKNOX_NTT_dilithium.sol` · `nttInv (+ expand, compact)` (MIT) | `nttInv(uint256[32])` · selector `0xd477f5cb` | `exec_gas` | 281,604 | 2,800 | 6,000 | 2,397 B | [Reference.sol](baselines/ethdilithium-nttinv256-evm/Reference.sol) |
+| `ethdilithium-bitunpack-evm` | [ZKNoxHQ/ETHDILITHIUM@f9f4fe1d](https://github.com/ZKNoxHQ/ETHDILITHIUM/blob/f9f4fe1d84e68304b425e054c273c276fe44ba11/src/ZKNOX_dilithium_utils.sol) `src/ZKNOX_dilithium_utils.sol` · `bitUnpackAtOffset (+ compact)` (MIT) | `bitUnpack18(bytes32[18])` · selector `0xd84a9a2c` | `exec_gas` | 142,586 | 1,450 | 2,500 | 1,153 B | [Reference.sol](baselines/ethdilithium-bitunpack-evm/Reference.sol) |
+| `leanpcs-gf128-mulfield-coset8-evm` | [leanEthereum/leanPCS@38432076](https://github.com/leanEthereum/leanPCS/blob/38432076ad4b8154f427f4e0eb851e8f799d8dc3/eip-draft-mulfield.md) `eip-draft-mulfield.md` · `mulfield + foldCoset8 (GF(2^128) k=3 WHIR coset fold)` (MIT) | `foldCoset8(uint256[8],uint256[3],uint256)` · selector `0xebfa1a74` | `exec_gas` | 161,193 | 1,600 | 3,000 | 2,048 B | [Reference.sol](baselines/leanpcs-gf128-mulfield-coset8-evm/Reference.sol) |
 
 ### Epoch 2 — Upstream-Pinned Production Targets (`require_source: true`)
 
@@ -60,6 +50,83 @@ Reduced, repo-authored kernels (n = 64 lattice NTTs, reduced SPHINCS+-style para
 | `shake256-keccak-perm-evm` | `permute(uint256[7],uint256)` · selector `0x99319c97` | `evm-equivalence-v1` | `exec_gas` | 71,420 | 720 | 2,000 | 2,048 B | [Reference.sol](baselines/shake256-keccak-perm-evm/Reference.sol) |
 
 Baselines and minimum steps are the checker's pinned values (`ratchet/targets/*` in the pinned [pnp.fun](https://github.com/MuncleUscles/pnp.fun) protocol commit). A new reference, corpus or solver pin needs a new ratchet id.
+
+### `ethfalcon-nttfw512-evm` — ZKNox ETHFALCON forward NTT, n = 512, q = 12289 (active main) · Epoch 3
+
+Upstream **ZKNoxHQ/ETHFALCON** (`main`, `src/ZKNOX_NTT_falcon.sol`) full 9-stage forward NTT (`_ZKNOX_NTTFW_vectorized`) at n = 512, q = 12,289 over ETHFALCON's compacted 32-word polynomial layout (`16 × 16`-bit coefficients per `uint256`, `_ZKNOX_NTT_Expand` / `_ZKNOX_NTT_Compact`). Accepts all 16-bit input lanes without reverting (matching `falcon_core`, where `s2` is expanded and transformed before range checking), capped at the upstream runtime size (`max_codesize`) with `SPDX-License-Identifier: MIT` enforced.
+
+- **Upstream:** [ZKNoxHQ/ETHFALCON@5d60fa17](https://github.com/ZKNoxHQ/ETHFALCON/blob/5d60fa17f98fc1ca5f1791d9145c5d81a18b6152/src/ZKNOX_NTT_falcon.sol) `src/ZKNOX_NTT_falcon.sol` · `_ZKNOX_NTTFW_vectorized (+ _ZKNOX_NTT_Expand, _ZKNOX_NTT_Compact)` (MIT). Full production size; `require_source: true`; `enforce_spdx: true` (`SPDX-License-Identifier: MIT` required in `artifact.source`).
+- **Artifact (Epoch 3):** `{"format": "evm-equivalence-v1", "target": "ethfalcon-nttfw512-evm", "bytecode": "0x…", "source": "<single-file Solidity or Yul>", "compiler": {"language": "Solidity" | "Yul", "optimize": true, "optimize_runs": N, "via_ir": bool, "contract"?: "Name"}}`. The checker rebuilds `source` with solc 0.8.37+commit.f401782d (`--evm-version prague`, no metadata) and requires the exact `bytecode`. `pnp ratchet-init` starts from the upstream source and its settings (reference: `solc 0.8.37+commit.f401782d --evm-version prague --optimize --optimize-runs 10000 --metadata-hash none --no-cbor-metadata`).
+- Live frontier starts at the baseline **555,221 exec_gas**; a rung must reach `<= best − 5,550` and stay `>= 12,000`.
+- `reference_hash`: `7173be32fe5bd1aa118a9ba2d73b7ac775dc102f40dda2572b7b6b08e053180d`
+- Artifact: `{"format": "evm-equivalence-v1", "target": "ethfalcon-nttfw512-evm", "bytecode": "0x…", "source": "…"}` — runtime code answering `nttFw(uint256[32])` (selector `0xdf496439`), `prague` semantics. Reference: [`baselines/ethfalcon-nttfw512-evm/Reference.sol`](baselines/ethfalcon-nttfw512-evm/Reference.sol) compiled with `solc 0.8.37+commit.f401782d --evm-version prague --optimize --optimize-runs 10000 --metadata-hash none --no-cbor-metadata`.
+- **`max_codesize`: 2,145 bytes** of runtime code (reference: 2,145 bytes). Larger candidates are rejected before any proof, so unrolling the reference does not pay.
+
+### `ethfalcon-nttinv512-evm` — ZKNox ETHFALCON inverse NTT, n = 512, q = 12289 (active main) · Epoch 3
+
+Upstream **ZKNoxHQ/ETHFALCON** (`main`, `src/ZKNOX_NTT_falcon.sol`) full 9-stage inverse NTT plus `n⁻¹ = 12265` scaling (`_ZKNOX_NTTINV_vectorized`) at n = 512, q = 12,289 over ETHFALCON's compacted 32-word polynomial layout. Every 16-bit input lane must be `< q` (enforced by verbatim `falcon_checkCompactRange`, matching `_ZKNOX_VECMULMOD` outputs at every call site), else revert; capped at `max_codesize` with `SPDX-License-Identifier: MIT` enforced.
+
+- **Upstream:** [ZKNoxHQ/ETHFALCON@5d60fa17](https://github.com/ZKNoxHQ/ETHFALCON/blob/5d60fa17f98fc1ca5f1791d9145c5d81a18b6152/src/ZKNOX_NTT_falcon.sol) `src/ZKNOX_NTT_falcon.sol` · `_ZKNOX_NTTINV_vectorized (+ falcon_checkCompactRange, _ZKNOX_NTT_Expand, _ZKNOX_NTT_Compact)` (MIT). Full production size; `require_source: true`; `enforce_spdx: true` (`SPDX-License-Identifier: MIT` required in `artifact.source`).
+- **Artifact (Epoch 3):** `{"format": "evm-equivalence-v1", "target": "ethfalcon-nttinv512-evm", "bytecode": "0x…", "source": "<single-file Solidity or Yul>", "compiler": {"language": "Solidity" | "Yul", "optimize": true, "optimize_runs": N, "via_ir": bool, "contract"?: "Name"}}`. The checker rebuilds `source` with solc 0.8.37+commit.f401782d (`--evm-version prague`, no metadata) and requires the exact `bytecode`. `pnp ratchet-init` starts from the upstream source and its settings (reference: `solc 0.8.37+commit.f401782d --evm-version prague --optimize --optimize-runs 10000 --metadata-hash none --no-cbor-metadata`).
+- Live frontier starts at the baseline **590,382 exec_gas**; a rung must reach `<= best − 5,900` and stay `>= 12,000`.
+- `reference_hash`: `84660df9d73d8d65db61283d667ad06794c8c2efa3580f903d3442b5fc6a7ddf`
+- Artifact: `{"format": "evm-equivalence-v1", "target": "ethfalcon-nttinv512-evm", "bytecode": "0x…", "source": "…"}` — runtime code answering `nttInv(uint256[32])` (selector `0xd477f5cb`), `prague` semantics. Reference: [`baselines/ethfalcon-nttinv512-evm/Reference.sol`](baselines/ethfalcon-nttinv512-evm/Reference.sol) compiled with `solc 0.8.37+commit.f401782d --evm-version prague --optimize --optimize-runs 10000 --metadata-hash none --no-cbor-metadata`.
+- **`max_codesize`: 2,378 bytes** of runtime code (reference: 2,378 bytes). Larger candidates are rejected before any proof, so unrolling the reference does not pay.
+
+### `ethfalcon-normalize512-evm` — ZKNox ETHFALCON branch-free centered L2 norm + s2 range verifier, n = 512 (active main) · Epoch 3
+
+Upstream **ZKNoxHQ/ETHFALCON** (`main`, `src/ZKNOX_falcon_core.sol`) full n = 512 branch-free centered L2 norm and `s2` canonical-range check (`falcon_normalize`). Reverts iff compacted `s1` or `hashed` has a lane `>= q`, never reverts on out-of-range `s2` lanes (returns `false`), and returns `‖hashed − s1‖² + ‖s2‖² <= 34,034,726`; capped at `max_codesize` with `SPDX-License-Identifier: MIT` enforced.
+
+- **Upstream:** [ZKNoxHQ/ETHFALCON@5d60fa17](https://github.com/ZKNoxHQ/ETHFALCON/blob/5d60fa17f98fc1ca5f1791d9145c5d81a18b6152/src/ZKNOX_falcon_core.sol) `src/ZKNOX_falcon_core.sol` · `falcon_normalize (+ falcon_checkCompactRange, _ZKNOX_NTT_Expand)` (MIT). Full production size; `require_source: true`; `enforce_spdx: true` (`SPDX-License-Identifier: MIT` required in `artifact.source`).
+- **Artifact (Epoch 3):** `{"format": "evm-equivalence-v1", "target": "ethfalcon-normalize512-evm", "bytecode": "0x…", "source": "<single-file Solidity or Yul>", "compiler": {"language": "Solidity" | "Yul", "optimize": true, "optimize_runs": N, "via_ir": bool, "contract"?: "Name"}}`. The checker rebuilds `source` with solc 0.8.37+commit.f401782d (`--evm-version prague`, no metadata) and requires the exact `bytecode`. `pnp ratchet-init` starts from the upstream source and its settings (reference: `solc 0.8.37+commit.f401782d --evm-version prague --optimize --optimize-runs 10000 --metadata-hash none --no-cbor-metadata`).
+- Live frontier starts at the baseline **301,812 exec_gas**; a rung must reach `<= best − 3,000` and stay `>= 4,000`.
+- `reference_hash`: `99c5dfc041b2722d803f5b09a537da8b41e31314556b12ce9bc8b03cded1593c`
+- Artifact: `{"format": "evm-equivalence-v1", "target": "ethfalcon-normalize512-evm", "bytecode": "0x…", "source": "…"}` — runtime code answering `normalize(uint256[32],uint256[32],uint256[32])` (selector `0x254db0af`), `prague` semantics. Reference: [`baselines/ethfalcon-normalize512-evm/Reference.sol`](baselines/ethfalcon-normalize512-evm/Reference.sol) compiled with `solc 0.8.37+commit.f401782d --evm-version prague --optimize --optimize-runs 10000 --metadata-hash none --no-cbor-metadata`.
+- **`max_codesize`: 989 bytes** of runtime code (reference: 989 bytes). Larger candidates are rejected before any proof, so unrolling the reference does not pay.
+
+### `ethdilithium-nttfw256-evm` — ZKNox ETHDILITHIUM forward NTT, n = 256, q = 8380417 (active main, EIP-170-capped) · Epoch 3
+
+Upstream **ZKNoxHQ/ETHDILITHIUM** (`main`, `src/ZKNOX_NTT_dilithium.sol`) full 8-stage ML-DSA-44 forward NTT (`nttFw`) at n = 256, q = 8,380,417 over `main`'s 32-word compact polynomial layout (`8 × 32`-bit lanes per word, `expand` / `compact`). Every input lane must be `< q` (matching all 3 call sites on `main`), else revert; capped at `max_codesize` so in-place replacement cannot push `ETHDILITHIUM` toward EIP-170, with `SPDX-License-Identifier: MIT` enforced.
+
+- **Upstream:** [ZKNoxHQ/ETHDILITHIUM@f9f4fe1d](https://github.com/ZKNoxHQ/ETHDILITHIUM/blob/f9f4fe1d84e68304b425e054c273c276fe44ba11/src/ZKNOX_NTT_dilithium.sol) `src/ZKNOX_NTT_dilithium.sol` · `nttFw (+ expand, compact)` (MIT). Full production size; `require_source: true`; `enforce_spdx: true` (`SPDX-License-Identifier: MIT` required in `artifact.source`).
+- **Artifact (Epoch 3):** `{"format": "evm-equivalence-v1", "target": "ethdilithium-nttfw256-evm", "bytecode": "0x…", "source": "<single-file Solidity or Yul>", "compiler": {"language": "Solidity" | "Yul", "optimize": true, "optimize_runs": N, "via_ir": bool, "contract"?: "Name"}}`. The checker rebuilds `source` with solc 0.8.37+commit.f401782d (`--evm-version prague`, no metadata) and requires the exact `bytecode`. `pnp ratchet-init` starts from the upstream source and its settings (reference: `solc 0.8.37+commit.f401782d --evm-version prague --optimize --optimize-runs 10000 --metadata-hash none --no-cbor-metadata`).
+- Live frontier starts at the baseline **265,723 exec_gas**; a rung must reach `<= best − 2,650` and stay `>= 6,000`.
+- `reference_hash`: `09c71645dcc0a978df77f7ad7024c94e3bdd63ee92d2b54803b741e64a7ce010`
+- Artifact: `{"format": "evm-equivalence-v1", "target": "ethdilithium-nttfw256-evm", "bytecode": "0x…", "source": "…"}` — runtime code answering `nttFw(uint256[32])` (selector `0xdf496439`), `prague` semantics. Reference: [`baselines/ethdilithium-nttfw256-evm/Reference.sol`](baselines/ethdilithium-nttfw256-evm/Reference.sol) compiled with `solc 0.8.37+commit.f401782d --evm-version prague --optimize --optimize-runs 10000 --metadata-hash none --no-cbor-metadata`.
+- **`max_codesize`: 2,353 bytes** of runtime code (reference: 2,353 bytes). Larger candidates are rejected before any proof, so unrolling the reference does not pay.
+
+### `ethdilithium-nttinv256-evm` — ZKNox ETHDILITHIUM inverse NTT, n = 256, q = 8380417 (active main, EIP-170-capped) · Epoch 3
+
+Upstream **ZKNoxHQ/ETHDILITHIUM** (`main`, `src/ZKNOX_NTT_dilithium.sol`) full 8-stage ML-DSA-44 inverse NTT plus `N⁻¹ = 8,347,681` scaling (`nttInv`) at n = 256, q = 8,380,417 over `main`'s 32-word compact polynomial layout. Every input lane must be `< q` (matching `vecSubMulMod` outputs at `ZKNOX_dilithium_core.sol:199`), else revert; capped at `max_codesize` with `SPDX-License-Identifier: MIT` enforced.
+
+- **Upstream:** [ZKNoxHQ/ETHDILITHIUM@f9f4fe1d](https://github.com/ZKNoxHQ/ETHDILITHIUM/blob/f9f4fe1d84e68304b425e054c273c276fe44ba11/src/ZKNOX_NTT_dilithium.sol) `src/ZKNOX_NTT_dilithium.sol` · `nttInv (+ expand, compact)` (MIT). Full production size; `require_source: true`; `enforce_spdx: true` (`SPDX-License-Identifier: MIT` required in `artifact.source`).
+- **Artifact (Epoch 3):** `{"format": "evm-equivalence-v1", "target": "ethdilithium-nttinv256-evm", "bytecode": "0x…", "source": "<single-file Solidity or Yul>", "compiler": {"language": "Solidity" | "Yul", "optimize": true, "optimize_runs": N, "via_ir": bool, "contract"?: "Name"}}`. The checker rebuilds `source` with solc 0.8.37+commit.f401782d (`--evm-version prague`, no metadata) and requires the exact `bytecode`. `pnp ratchet-init` starts from the upstream source and its settings (reference: `solc 0.8.37+commit.f401782d --evm-version prague --optimize --optimize-runs 10000 --metadata-hash none --no-cbor-metadata`).
+- Live frontier starts at the baseline **281,604 exec_gas**; a rung must reach `<= best − 2,800` and stay `>= 6,000`.
+- `reference_hash`: `333a44e50123956e1e2f2001fe379262c88e0af910d33c1bd749045d1a229282`
+- Artifact: `{"format": "evm-equivalence-v1", "target": "ethdilithium-nttinv256-evm", "bytecode": "0x…", "source": "…"}` — runtime code answering `nttInv(uint256[32])` (selector `0xd477f5cb`), `prague` semantics. Reference: [`baselines/ethdilithium-nttinv256-evm/Reference.sol`](baselines/ethdilithium-nttinv256-evm/Reference.sol) compiled with `solc 0.8.37+commit.f401782d --evm-version prague --optimize --optimize-runs 10000 --metadata-hash none --no-cbor-metadata`.
+- **`max_codesize`: 2,397 bytes** of runtime code (reference: 2,397 bytes). Larger candidates are rejected before any proof, so unrolling the reference does not pay.
+
+### `ethdilithium-bitunpack-evm` — ZKNox ETHDILITHIUM 18-bit ML-DSA-44 z-polynomial unpacker (active main, EIP-170-capped) · Epoch 3
+
+Upstream **ZKNoxHQ/ETHDILITHIUM** (`main`, `src/ZKNOX_dilithium_utils.sol`) `bitUnpackAtOffset` at its exact `unpackZ` call shape (`576`-byte slice = `256 × 18`-bit coefficients, `coeffBits = 18`, `startBitOffset = 0`, `numCoeffs = 256`), returned in `main`'s 32-word compact layout. Every 576-byte payload decodes without reverting; capped at `max_codesize` with `SPDX-License-Identifier: MIT` enforced.
+
+- **Upstream:** [ZKNoxHQ/ETHDILITHIUM@f9f4fe1d](https://github.com/ZKNoxHQ/ETHDILITHIUM/blob/f9f4fe1d84e68304b425e054c273c276fe44ba11/src/ZKNOX_dilithium_utils.sol) `src/ZKNOX_dilithium_utils.sol` · `bitUnpackAtOffset (+ compact)` (MIT). Full production size; `require_source: true`; `enforce_spdx: true` (`SPDX-License-Identifier: MIT` required in `artifact.source`).
+- **Artifact (Epoch 3):** `{"format": "evm-equivalence-v1", "target": "ethdilithium-bitunpack-evm", "bytecode": "0x…", "source": "<single-file Solidity or Yul>", "compiler": {"language": "Solidity" | "Yul", "optimize": true, "optimize_runs": N, "via_ir": bool, "contract"?: "Name"}}`. The checker rebuilds `source` with solc 0.8.37+commit.f401782d (`--evm-version prague`, no metadata) and requires the exact `bytecode`. `pnp ratchet-init` starts from the upstream source and its settings (reference: `solc 0.8.37+commit.f401782d --evm-version prague --optimize --optimize-runs 10000 --metadata-hash none --no-cbor-metadata`).
+- Live frontier starts at the baseline **142,586 exec_gas**; a rung must reach `<= best − 1,450` and stay `>= 2,500`.
+- `reference_hash`: `8f9b9f40c7b9459537eb50a65cf78283da752c6cd896238bf351e128247ab97d`
+- Artifact: `{"format": "evm-equivalence-v1", "target": "ethdilithium-bitunpack-evm", "bytecode": "0x…", "source": "…"}` — runtime code answering `bitUnpack18(bytes32[18])` (selector `0xd84a9a2c`), `prague` semantics. Reference: [`baselines/ethdilithium-bitunpack-evm/Reference.sol`](baselines/ethdilithium-bitunpack-evm/Reference.sol) compiled with `solc 0.8.37+commit.f401782d --evm-version prague --optimize --optimize-runs 10000 --metadata-hash none --no-cbor-metadata`.
+- **`max_codesize`: 1,153 bytes** of runtime code (reference: 1,153 bytes). Larger candidates are rejected before any proof, so unrolling the reference does not pay.
+
+### `leanpcs-gf128-mulfield-coset8-evm` — leanPCS binary-tower GF(2^128) MULFIELD + k = 3 WHIR coset fold (leanPCS#13) · Epoch 3
+
+Upstream **leanEthereum/leanPCS** (`main`, `eip-draft-mulfield.md`, `leanPCS#13`) plain-EVM `MULFIELD` (`0x1f`) benchmark over the binary tower `E = K[X]/(X² + YX + 1)`, `K = GF(2)[Y]/(Y⁶⁴ + Y⁴ + Y³ + Y + 1)` inside one `k = 3` WHIR coset folding round (`8 → 4 → 2 → 1`, 7 multiplications, matching `leanVM` `whir.rs::fold_row`) plus `ok = (⨁ coset == sumcheckClaim)`. Canonical 128-bit elements (`a₀ | (a₁ << 64)`, nonzero top 128 bits revert); capped at `max_codesize = 2,048` bytes with `SPDX-License-Identifier: MIT` enforced.
+
+- **Upstream:** [leanEthereum/leanPCS@38432076](https://github.com/leanEthereum/leanPCS/blob/38432076ad4b8154f427f4e0eb851e8f799d8dc3/eip-draft-mulfield.md) `eip-draft-mulfield.md` · `mulfield + foldCoset8 (GF(2^128) k=3 WHIR coset fold)` (MIT). Full production size; `require_source: true`; `enforce_spdx: true` (`SPDX-License-Identifier: MIT` required in `artifact.source`).
+- **Artifact (Epoch 3):** `{"format": "evm-equivalence-v1", "target": "leanpcs-gf128-mulfield-coset8-evm", "bytecode": "0x…", "source": "<single-file Solidity or Yul>", "compiler": {"language": "Solidity" | "Yul", "optimize": true, "optimize_runs": N, "via_ir": bool, "contract"?: "Name"}}`. The checker rebuilds `source` with solc 0.8.37+commit.f401782d (`--evm-version prague`, no metadata) and requires the exact `bytecode`. `pnp ratchet-init` starts from the upstream source and its settings (reference: `solc 0.8.37+commit.f401782d --evm-version prague --optimize --optimize-runs 200 --metadata-hash none --no-cbor-metadata`).
+- Live frontier starts at the baseline **161,193 exec_gas**; a rung must reach `<= best − 1,600` and stay `>= 3,000`.
+- `reference_hash`: `3f4bcac282d3e15c1923d9ebf4ff39a1c634d3b379bebbcfbfd06653b8b5da53`
+- Artifact: `{"format": "evm-equivalence-v1", "target": "leanpcs-gf128-mulfield-coset8-evm", "bytecode": "0x…", "source": "…"}` — runtime code answering `foldCoset8(uint256[8],uint256[3],uint256)` (selector `0xebfa1a74`), `prague` semantics. Reference: [`baselines/leanpcs-gf128-mulfield-coset8-evm/Reference.sol`](baselines/leanpcs-gf128-mulfield-coset8-evm/Reference.sol) compiled with `solc 0.8.37+commit.f401782d --evm-version prague --optimize --optimize-runs 200 --metadata-hash none --no-cbor-metadata`.
+- **`max_codesize`: 2,048 bytes** of runtime code (reference: 688 bytes). Larger candidates are rejected before any proof, so unrolling the reference does not pay.
 
 ### `mldsa-nttfw256-packed-evm` — ZKNox ML-DSA-44 forward NTT, n = 256, packed 4 × 64-bit lanes (upstream ETHDILITHIUM) · Epoch 2
 
@@ -179,7 +246,7 @@ A 3-round slice of the raw FIPS-202 Keccak-f[1600] permutation, the SHAKE128/SHA
 
 ## Policy
 
-`.open-math/open-policy.json`: `version: 8`, `checker: "equivalence-ratchet-v1"`, 11 ratchets, SHA-256 `9095f65ec00530c6d08c2f22b9685f9884abf278b786f5b80be8f823080fe4e2`.
+`.open-math/open-policy.json`: `version: 8`, `checker: "equivalence-ratchet-v1"`, 18 ratchets, SHA-256 `11eaef9de9be0dc46df03d789285272bbecdf3dbe7ab9c8e1b742ef3651c0fb8`.
 
 ## License
 
