@@ -13,7 +13,7 @@
       "evidenceKind": "ratchet",
       "verification": "verified",
       "title": "Keccak-f[1600] in 30,400 gas: one MUL both rotates and replicates each lane, with copies aligned to the top of the word",
-      "status": "submitted",
+      "status": "provisional",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -22,7 +22,7 @@
       ],
       "report": "reports/pr-65-8f55c5a45f3a-46488cb72b65.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/47884923898",
-      "updatedAt": "2026-12-07T18:03:01.657Z",
+      "updatedAt": "2026-12-07T18:03:07.759Z",
       "commentId": 7491180029,
       "needsResume": true
     },
