@@ -15,6 +15,23 @@
       "title": "Straight-line fused inverse NTT for ML-DSA at 35,866 gas (mldsa-nttinv256-packed-evm)",
       "status": "credited",
       "points": "600",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "600",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "600",
+        "problem": "pq-ratchets",
+        "returned_points": "120",
+        "total_award_budgets": "15875",
+        "total_awarded": "15875",
+        "total_impact_points": "0",
+        "total_initial_points": "15875",
+        "total_note_points": "75",
+        "total_reserved_points": "0",
+        "total_returned_points": "3160",
+        "transferable": false
+      },
       "awardBudget": "600",
       "initialPaid": "480",
       "impactReserve": "120",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-59-9fe0a14c4964-c1482d7668fa.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/47851188193",
-      "updatedAt": "2026-12-07T15:22:30.608Z",
+      "updatedAt": "2026-12-07T15:22:36.099Z",
       "commentId": 7486430294,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-58-79ffe1e2dd61-0550badd5a27",
