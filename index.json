@@ -15,6 +15,23 @@
       "title": "keccak-f1600-24r-evm: clean-path fused CALLDATALOAD helper at 40525 exec_gas",
       "status": "credited",
       "points": "300",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "300",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "300",
+        "problem": "pq-ratchets",
+        "returned_points": "60",
+        "total_award_budgets": "14375",
+        "total_awarded": "14375",
+        "total_impact_points": "0",
+        "total_initial_points": "14375",
+        "total_note_points": "75",
+        "total_reserved_points": "0",
+        "total_returned_points": "2860",
+        "transferable": false
+      },
       "awardBudget": "300",
       "initialPaid": "240",
       "impactReserve": "60",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-56-7e93af51045f-78d5c97b704c.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/47831044671",
-      "updatedAt": "2026-12-07T13:40:14.636Z",
+      "updatedAt": "2026-12-07T13:40:19.870Z",
       "commentId": 7483543762,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-54-53c833c4916e-02ec803a7374",
