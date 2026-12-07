@@ -15,6 +15,23 @@
       "title": "ETHDILITHIUM inverse NTT (n = 256) at 89,246 worst-case gas: in-place Gentleman-Sande butterflies, derived twiddles and appended passes",
       "status": "credited",
       "points": "600",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "2500",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "2500",
+        "problem": "pq-ratchets",
+        "returned_points": "500",
+        "total_award_budgets": "25975",
+        "total_awarded": "25975",
+        "total_impact_points": "0",
+        "total_initial_points": "25975",
+        "total_note_points": "75",
+        "total_reserved_points": "0",
+        "total_returned_points": "5180",
+        "transferable": false
+      },
       "awardBudget": "600",
       "initialPaid": "480",
       "impactReserve": "120",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-81-c44b0c23d0c7-6160678153f9.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/47905122086",
-      "updatedAt": "2026-12-07T21:39:36.099Z",
+      "updatedAt": "2026-12-07T21:39:41.178Z",
       "commentId": 7496279217,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-80-d441ff634628-1a07f8512093",
