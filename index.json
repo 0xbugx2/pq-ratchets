@@ -15,6 +15,23 @@
       "title": "Hoist the 64-bit lane mask in the layers 7-8 word block of mldsa-nttfw256-packed-evm",
       "status": "credited",
       "points": "300",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "300",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "300",
+        "problem": "pq-ratchets",
+        "returned_points": "60",
+        "total_award_budgets": "14075",
+        "total_awarded": "14075",
+        "total_impact_points": "0",
+        "total_initial_points": "14075",
+        "total_note_points": "75",
+        "total_reserved_points": "0",
+        "total_returned_points": "2800",
+        "transferable": false
+      },
       "awardBudget": "300",
       "initialPaid": "240",
       "impactReserve": "60",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-54-53c833c4916e-02ec803a7374.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/47825788270",
-      "updatedAt": "2026-12-07T13:10:11.939Z",
+      "updatedAt": "2026-12-07T13:10:17.551Z",
       "commentId": 7482790224,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-52-2d78a3a458e5-7c8f13360abd",
