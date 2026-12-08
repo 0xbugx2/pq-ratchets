@@ -15,6 +15,23 @@
       "title": "leanPCS privacy PIOP at 32,689 gas: three-lane radix-16 broadcast-mask GF(2^128) products with per-round challenge copies",
       "status": "credited",
       "points": "475",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "4550",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "4550",
+        "problem": "pq-ratchets",
+        "returned_points": "910",
+        "total_award_budgets": "35600",
+        "total_awarded": "35600",
+        "total_impact_points": "0",
+        "total_initial_points": "35600",
+        "total_note_points": "75",
+        "total_reserved_points": "0",
+        "total_returned_points": "7105",
+        "transferable": false
+      },
       "awardBudget": "475",
       "initialPaid": "380",
       "impactReserve": "95",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-129-2f5b6ba7a6ce-e99f4d191feb.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/48142844274",
-      "updatedAt": "2026-12-08T20:00:57.268Z",
+      "updatedAt": "2026-12-08T20:01:03.267Z",
       "commentId": 7529050065,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-127-3266f1c42b3e-b8f8475bb063",
