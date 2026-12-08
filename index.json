@@ -13,13 +13,15 @@
       "evidenceKind": "ratchet",
       "verification": "verified",
       "title": "Decode two nine-byte ML-DSA groups with one pair of masked multiplications",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-70-7c95fd2e534f-bd32ea76d512"
+      ],
       "report": "reports/pr-104-5855076f6ff5-9365a4af85bc.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/48071859003",
-      "updatedAt": "2026-12-08T13:39:08.862Z",
+      "updatedAt": "2026-12-08T13:39:14.390Z",
       "commentId": 7518655305,
       "needsResume": true
     },
