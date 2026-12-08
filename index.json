@@ -15,6 +15,23 @@
       "title": "ETHFALCON forward NTT (n = 512) in 173,189 gas: pre-pushed-q 48/51-gas butterflies, hoisted Pass B twiddles, and PUSH32-packed roots",
       "status": "credited",
       "points": "475",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "950",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "950",
+        "problem": "pq-ratchets",
+        "returned_points": "190",
+        "total_award_budgets": "33300",
+        "total_awarded": "33300",
+        "total_impact_points": "0",
+        "total_initial_points": "33300",
+        "total_note_points": "75",
+        "total_reserved_points": "0",
+        "total_returned_points": "6645",
+        "transferable": false
+      },
       "awardBudget": "475",
       "initialPaid": "380",
       "impactReserve": "95",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-115-d01702f6db25-161aa55c2c92.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/48109049812",
-      "updatedAt": "2026-12-08T17:00:37.540Z",
+      "updatedAt": "2026-12-08T17:00:42.545Z",
       "commentId": 7523987365,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-113-415278118393-4a3b53ef5a64",
