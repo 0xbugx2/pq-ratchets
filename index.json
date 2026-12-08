@@ -13,15 +13,20 @@
       "evidenceKind": "ratchet",
       "verification": "verified",
       "title": "ETHFALCON inverse NTT (n = 512) at 191,124 gas: 54-gas slot-and-top Gentleman-Sande butterflies, appended first pass, store-packed output",
-      "status": "provisional",
-      "points": "0",
+      "status": "credited",
+      "points": "600",
+      "awardBudget": "600",
+      "initialPaid": "480",
+      "impactReserve": "120",
+      "reserveReturned": "120",
+      "reserveSettled": true,
       "impact": null,
       "dependencies": [
         "pr-87-aa14ce67c21a-a237bfc5de49"
       ],
       "report": "reports/pr-89-d61df5fb5d76-0df8761f716a.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/47948630767",
-      "updatedAt": "2026-12-08T00:03:34.492Z",
+      "updatedAt": "2026-12-08T00:03:40.705Z",
       "commentId": 7499986113,
       "needsResume": true
     },
