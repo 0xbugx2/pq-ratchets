@@ -13,13 +13,15 @@
       "evidenceKind": "ratchet",
       "verification": "verified",
       "title": "Precomputed twiddles for the compact ETHDILITHIUM inverse NTT",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-81-c44b0c23d0c7-6160678153f9"
+      ],
       "report": "reports/pr-97-67b2c834c891-651997643af5.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/48027610012",
-      "updatedAt": "2026-12-08T09:19:06.734Z",
+      "updatedAt": "2026-12-08T09:19:11.418Z",
       "commentId": 7512074132,
       "needsResume": true
     },
