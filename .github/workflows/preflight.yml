@@ -24,7 +24,7 @@ jobs:
       group: preflight-pr-${{ github.event.issue.number || inputs.pr_number }}
       cancel-in-progress: true
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 55
     defaults:
       run:
         working-directory: protocol
@@ -38,11 +38,11 @@ jobs:
           ref: ${{ github.sha }}
           path: problem
           persist-credentials: false
-      - name: Read the pinned protocol verifier and preflight runner
+      - name: Read the pinned protocol implementation
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: MuncleUscles/pnp.fun
-          ref: 47db91f27e8b8b750ddd44c251fd1539e3932a6a
+          ref: 0eaa55ef6a9763a762c6997af95dd5997a31b8ca
           path: protocol
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
@@ -50,8 +50,7 @@ jobs:
           node-version: 22.22.0
           cache: npm
           cache-dependency-path: protocol/package-lock.json
-      - name: Install preflight dependencies
-        run: npm ci --ignore-scripts
+      - run: npm ci --ignore-scripts
       - name: Validate PR, rate limit, and artifact inputs before starting Docker
         id: prepare
         run: node github/open-preflight.mjs --prepare
