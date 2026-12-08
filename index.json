@@ -15,6 +15,23 @@
       "title": "Six-round leanPCS privacy sumcheck in 29,049 gas with shared 80-bit Karatsuba lanes",
       "status": "credited",
       "points": "150",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "150",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "150",
+        "problem": "pq-ratchets",
+        "returned_points": "30",
+        "total_award_budgets": "37025",
+        "total_awarded": "37025",
+        "total_impact_points": "0",
+        "total_initial_points": "37025",
+        "total_note_points": "75",
+        "total_reserved_points": "0",
+        "total_returned_points": "7390",
+        "transferable": false
+      },
       "awardBudget": "150",
       "initialPaid": "120",
       "impactReserve": "30",
@@ -36,9 +53,9 @@
       ],
       "report": "reports/pr-137-4e8f92818e61-f8f4b29fad76.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/48178760288",
-      "updatedAt": "2026-12-08T22:51:13.576Z",
+      "updatedAt": "2026-12-08T22:51:20.251Z",
       "commentId": 7533541101,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-136-583fab211b88-23edb72a08f9",
