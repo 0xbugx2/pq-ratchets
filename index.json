@@ -15,6 +15,23 @@
       "title": "ETHFALCON forward NTT in 165,064 gas with overlapping 16-bit lane stores and stack-fed final blocks",
       "status": "credited",
       "points": "475",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "2375",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "2375",
+        "problem": "pq-ratchets",
+        "returned_points": "475",
+        "total_award_budgets": "36875",
+        "total_awarded": "36875",
+        "total_impact_points": "0",
+        "total_initial_points": "36875",
+        "total_note_points": "75",
+        "total_reserved_points": "0",
+        "total_returned_points": "7360",
+        "transferable": false
+      },
       "awardBudget": "475",
       "initialPaid": "380",
       "impactReserve": "95",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-136-583fab211b88-23edb72a08f9.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/48176892461",
-      "updatedAt": "2026-12-08T22:39:18.808Z",
+      "updatedAt": "2026-12-08T22:39:23.909Z",
       "commentId": 7533299123,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-133-a41a162c5d35-6a2673f52490",
