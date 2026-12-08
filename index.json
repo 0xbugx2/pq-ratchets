@@ -15,6 +15,23 @@
       "title": "ML-DSA-44 z decoder at 41,791 gas: z byte-reversed once into memory, one MLOAD per output word, and every lane test derived from one shared offset value",
       "status": "credited",
       "points": "150",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "3850",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "3850",
+        "problem": "pq-ratchets",
+        "returned_points": "770",
+        "total_award_budgets": "29275",
+        "total_awarded": "29275",
+        "total_impact_points": "0",
+        "total_initial_points": "29275",
+        "total_note_points": "75",
+        "total_reserved_points": "0",
+        "total_returned_points": "5840",
+        "transferable": false
+      },
       "awardBudget": "150",
       "initialPaid": "120",
       "impactReserve": "30",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-95-9574ab27c215-51ed76db6f00.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/48015652144",
-      "updatedAt": "2026-12-08T08:11:47.345Z",
+      "updatedAt": "2026-12-08T08:11:52.872Z",
       "commentId": 7510301907,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-92-902ebc859dc3-7d8b8d167dca",
