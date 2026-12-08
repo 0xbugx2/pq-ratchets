@@ -15,6 +15,23 @@
       "title": "Precomputed twiddles for the compact ETHDILITHIUM inverse NTT",
       "status": "credited",
       "points": "150",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "450",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "450",
+        "problem": "pq-ratchets",
+        "returned_points": "90",
+        "total_award_budgets": "29650",
+        "total_awarded": "29650",
+        "total_impact_points": "0",
+        "total_initial_points": "29650",
+        "total_note_points": "75",
+        "total_reserved_points": "0",
+        "total_returned_points": "5915",
+        "transferable": false
+      },
       "awardBudget": "150",
       "initialPaid": "120",
       "impactReserve": "30",
@@ -35,9 +52,9 @@
       ],
       "report": "reports/pr-97-67b2c834c891-651997643af5.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/48027610012",
-      "updatedAt": "2026-12-08T09:26:16.781Z",
+      "updatedAt": "2026-12-08T09:26:22.149Z",
       "commentId": 7512074132,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-96-5844bacef387-bf92d8dff86d",
