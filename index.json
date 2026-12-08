@@ -13,13 +13,19 @@
       "evidenceKind": "ratchet",
       "verification": "verified",
       "title": "Keccak-f[1600] in 28,242 gas: packed output rows let theta read two column parities per MLOAD",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-92-902ebc859dc3-7d8b8d167dca",
+        "pr-68-9915e2668c0e-f4fbe99b1242",
+        "pr-65-8f55c5a45f3a-46488cb72b65",
+        "pr-58-79ffe1e2dd61-0550badd5a27",
+        "pr-57-ad5deab98efa-09c620c44872"
+      ],
       "report": "reports/pr-127-3266f1c42b3e-b8f8475bb063.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/48142844274",
-      "updatedAt": "2026-12-08T19:43:58.822Z",
+      "updatedAt": "2026-12-08T19:44:04.616Z",
       "commentId": 7528684730,
       "needsResume": true
     },
