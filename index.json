@@ -15,6 +15,23 @@
       "title": "Pure-Yul fused validation, direct leaf preimage, and unrolled 16-chain WOTS+C at 6,532 gas",
       "status": "credited",
       "points": "475",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "1875",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "1875",
+        "problem": "pq-ratchets",
+        "returned_points": "375",
+        "total_award_budgets": "32825",
+        "total_awarded": "32825",
+        "total_impact_points": "0",
+        "total_initial_points": "32825",
+        "total_note_points": "75",
+        "total_reserved_points": "0",
+        "total_returned_points": "6550",
+        "transferable": false
+      },
       "awardBudget": "475",
       "initialPaid": "380",
       "impactReserve": "95",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-113-415278118393-4a3b53ef5a64.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/48109049812",
-      "updatedAt": "2026-12-08T16:51:09.930Z",
+      "updatedAt": "2026-12-08T16:51:15.804Z",
       "commentId": 7523869470,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-111-c3071716d3a7-dcf63d22075b",
