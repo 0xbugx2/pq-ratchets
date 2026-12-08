@@ -15,6 +15,23 @@
       "title": "Three-fragment radix-16 multiplication in the final leanPCS coset fold at 18,510 gas",
       "status": "credited",
       "points": "150",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "625",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "625",
+        "problem": "pq-ratchets",
+        "returned_points": "125",
+        "total_award_budgets": "33450",
+        "total_awarded": "33450",
+        "total_impact_points": "0",
+        "total_initial_points": "33450",
+        "total_note_points": "75",
+        "total_reserved_points": "0",
+        "total_returned_points": "6675",
+        "transferable": false
+      },
       "awardBudget": "150",
       "initialPaid": "120",
       "impactReserve": "30",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-116-cb17ae1df5e3-8bf392704323.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/48122787189",
-      "updatedAt": "2026-12-08T17:59:11.960Z",
+      "updatedAt": "2026-12-08T17:59:18.123Z",
       "commentId": 7524893091,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-116-cb17ae1df5e3-ea3af4da37b2",
