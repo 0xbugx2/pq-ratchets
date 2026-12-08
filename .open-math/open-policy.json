@@ -239,6 +239,26 @@
       "hard_bound": 3000,
       "checker": "evm-equivalence-v1",
       "reference_hash": "3f4bcac282d3e15c1923d9ebf4ff39a1c634d3b379bebbcfbfd06653b8b5da53"
+    },
+    {
+      "id": "leanpcs-privacy-piop-sumcheck-evm",
+      "metric": "exec_gas",
+      "direction": "minimize",
+      "baseline_value": 276027,
+      "min_step_delta": 2750,
+      "hard_bound": 3500,
+      "checker": "evm-equivalence-v1",
+      "reference_hash": "6fc040e9e322c592f4e71d55a16f92686e53928457d206bc8d471e603a4d87cd"
+    },
+    {
+      "id": "leansphincs-144bit-wotsc-leaf-evm",
+      "metric": "exec_gas",
+      "direction": "minimize",
+      "baseline_value": 75701,
+      "min_step_delta": 760,
+      "hard_bound": 2500,
+      "checker": "evm-equivalence-v1",
+      "reference_hash": "e7b9f9c3e9f24e05f8f7bd25279690bf5e50b3f8bcb9b7af9e5007a64768bef2"
     }
   ]
 }
