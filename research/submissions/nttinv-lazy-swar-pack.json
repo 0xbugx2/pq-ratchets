@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "pq-ratchets",
+  "kind": "algorithm",
+  "title": "Lazy SWAR-packed Pass 1 sums for ML-DSA inverse NTT at 35,034 gas (mldsa-nttinv256-packed-evm)",
+  "claim": "The mldsa-nttinv256-packed-evm kernel uses at most 35,034 execution gas on successful Prague zero-value calls within 19,423 B runtime bytecode (61,881-char pure Yul source), down from the 35,866-gas current best nttinv-fused-straightline (-832 gas, -2.32%, required step 530) and down from the 52,828-gas pinned baseline. Keeps the incumbent straight-line fused Pass 1+2 on-stack pipeline, inline twiddles, accumulated OR domain check and unrolled final pass, but replaces the two scalar ADDMOD sum reductions in each Pass 1 4-point block with one SWAR packed addition: the two butterfly sums are packed into 64-bit lanes and added in a single ADD, left unreduced (< 2q per lane), and folded into the output word with one OR tree. The downstream butterfly bias ladder is raised (4q/4q/8q in the fused middle stages, 16q/32q/64q in the final pass) so every lazy difference stays positive and every Montgomery reduction output stays below 2q, keeping the single final conditional subtraction canonical. Equivalence validated locally against the incumbent and reference bytecode on boundary, checkerboard-extreme, adversarial and random inputs (valid and invalid calldata); bytecode rebuilt byte-exact from source with solc 0.8.37+commit.f401782d (--strict-assembly --evm-version prague).",
+  "novelty": "Against the 35,866-gas nttinv-fused-straightline rung: (1) Pass 1 sum lanes are no longer reduced with ADDMOD; both butterfly sums of a 4-point block are computed by a single SWAR ADD on packed 64-bit lanes and carried lazily (< 2q), while the two difference lanes keep their exact MULMOD form. This removes 128 ADDMODs and most of the scalar pack shuffling across the 64 blocks. (2) Because lazy sums raise every downstream operand bound by up to q per stage, the whole butterfly bias ladder is re-derived and raised (middle stages 4q/4q/8q, final pass 16q/32q/64q, all exact multiples of q so residues are unchanged), guaranteeing positive differences (no lane borrow) and Montgomery outputs < 2q so the existing one-shot conditional subtraction still canonicalizes. (3) Pass 1 block locals a/c/d are hoisted to the enclosing scope, shrinking the source from 63,603 to 61,881 chars to stay within the source cap.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-ratchets/blob/main/baselines/mldsa-nttinv256-packed-evm/Reference.sol",
+      "relationship": "Defines the pinned ML-DSA-44 nttInv(uint256[64]) ABI (selector 0xb67233f5), < 2^52 lane precondition, packed 4x64-bit layout, inverse twiddles, canonical [0, q) output semantics, and 52,828-gas baseline."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-ratchets/blob/research/research/submissions/nttinv-fused-straightline.json",
+      "relationship": "Current best rung on mldsa-nttinv256-packed-evm (35,866 gas): straight-line fused Pass 1+2 on-stack pipeline, inline twiddles, accumulated OR domain check, unrolled final pass. This submission keeps that architecture and only changes Pass 1 sum reduction to lazy SWAR packing plus the bias ladder, cutting 832 gas."
+    }
+  ],
+  "research_direction": "Lazy (unreduced) SWAR-packed butterfly sums with a re-derived bias ladder for ML-DSA-44 inverse NTT",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-ratchets/blob/research/research/submissions/nttinv-fused-straightline.json",
+        "title": "Straight-line fused inverse NTT for ML-DSA at 35,866 gas (mldsa-nttinv256-packed-evm)",
+        "authors": [
+          "acastellana"
+        ],
+        "relationship": "Prior best rung; its fused straight-line architecture, twiddle immediates and final pass are carried forward, with Pass 1 sums made lazy and biases raised.",
+        "priority_evidence": "Merged rung on branch research."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-ratchets/blob/main/baselines/mldsa-nttinv256-packed-evm/Reference.sol",
+        "title": "ZKNox ETHDILITHIUM nttInvMontPackedRawFused ML-DSA-44 baseline",
+        "authors": [
+          "ZKNOX",
+          "pnp.fun contributors"
+        ],
+        "relationship": "Supplies the exact behavioral specification, inverse twiddle table, and 52,828-gas reference bytecode.",
+        "priority_evidence": "Pinned baseline in pq-ratchets Epoch 2."
+      }
+    ],
+    "discovery_basis": "Profiled the incumbent kernel: Pass 1 spends 128 ADDMODs reducing butterfly sums that the next SWAR stage only consumes modulo q. Packed both sums into 64-bit lanes, added them with one ADD, and left them unreduced (< 2q); then re-derived operand bounds stage by stage and raised each butterfly bias to the smallest exact multiple of q that keeps differences positive and Montgomery outputs below 2q. Validated equivalence against incumbent and reference bytecode on extreme lane patterns (0, q-1, q, 2^52-1, checkerboard) and invalid calldata."
+  },
+  "evidence": {
+    "kind": "ratchet",
+    "artifact_path": "research/artifacts/nttinv-lazy-swar-pack.json",
+    "reproduce": "Rebuild bytecode from artifact.source with solc 0.8.37+commit.f401782d (--strict-assembly --evm-version prague --bin) and compare to artifact.bytecode; run the pinned evm-equivalence-v1 checker via hosted preflight (comment Open-Mathematics-Check on the PR).",
+    "ratchet": "mldsa-nttinv256-packed-evm"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x34C6DdDC374d4E40275b07c8285ed4C02b6D45b0",
+    "contributions": "0xbugx2, with Muse (Anthropic). Credits: acastellana (nttinv-fused-straightline incumbent architecture); ZKNoxHQ/ETHDILITHIUM (Reference.sol upstream ML-DSA-44 packed inverse NTT, MIT)."
+  },
+  "limitations": "Lazy Pass 1 sums widen intermediate operand bounds; correctness rests on the re-derived bias ladder (all biases exact multiples of q) and Montgomery outputs staying below 2q for the final conditional subtraction. Validated locally on boundary/adversarial/random inputs against incumbent and reference bytecode; hosted checker equivalence proof pending preflight. Still far above the 6,000-gas hard bound."
+}
