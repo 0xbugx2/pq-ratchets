@@ -13,7 +13,7 @@
       "evidenceKind": "ratchet",
       "verification": "verified",
       "title": "ETHFALCON inverse NTT (n = 512) at 175,470 gas: stack-preloaded Pass 1 twiddles, pre-pushed-q 48/51-gas GS butterflies, and zero-JUMP Pass 3",
-      "status": "submitted",
+      "status": "provisional",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -22,7 +22,7 @@
       ],
       "report": "reports/pr-120-3da869ca58e9-a394afbb5a88.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/48122787189",
-      "updatedAt": "2026-12-08T18:03:35.348Z",
+      "updatedAt": "2026-12-08T18:03:41.665Z",
       "commentId": 7526001471,
       "needsResume": true
     },
