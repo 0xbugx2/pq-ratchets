@@ -15,6 +15,23 @@
       "title": "ETHDILITHIUM forward NTT in two radix-16 passes at 71,662 gas",
       "status": "credited",
       "points": "325",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "1750",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "1750",
+        "problem": "pq-ratchets",
+        "returned_points": "350",
+        "total_award_budgets": "35925",
+        "total_awarded": "35925",
+        "total_impact_points": "0",
+        "total_initial_points": "35925",
+        "total_note_points": "75",
+        "total_reserved_points": "0",
+        "total_returned_points": "7170",
+        "transferable": false
+      },
       "awardBudget": "325",
       "initialPaid": "260",
       "impactReserve": "65",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-131-07b996c936e3-91b61bb1408e.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/48156055875",
-      "updatedAt": "2026-12-08T20:48:14.674Z",
+      "updatedAt": "2026-12-08T20:48:20.741Z",
       "commentId": 7530526729,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-129-2f5b6ba7a6ce-e99f4d191feb",
