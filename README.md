@@ -10,7 +10,9 @@ Part of the [Ethereum post-quantum initiative](https://ethpq.org/) on [pnp.fun](
 
 ### Epoch 3 — Active-Main Upstream-Pinned Targets (`require_source: true`, `enforce_spdx: true`, `max_codesize`)
 
-Pinned to the active `main` branch of **ZKNoxHQ/ETHFALCON**, **ZKNoxHQ/ETHDILITHIUM** and **leanEthereum/leanPCS**. Every rung must rebuild byte-for-byte under solc `0.8.37+commit.f401782d`, carry an upstream-compatible `SPDX-License-Identifier` header in `artifact.source`, and stay within `max_codesize` so in-place replacement never pushes an upstream contract over EIP-170.
+> **Hegotá (`H*`) & June `I*` Critical-Path Priority:** With ACDT 106 stripping March–April **Hegotá (`H*`)** to hash-based PQ (`144`-bit / `5.7 KB` `leanSPHINCS` + `leanXMSS` + `EIP-8141` `PROOF` frames, punting NIST lattice `ML-DSA` / `FALCON` to year-end+) and fast-following in June **`I*`** with **`EIP-8288` + `leanPCS` (`0x12`) + `MULFIELD` (`GF(2^128)`)** to replace BN254 Groth16 privacy proofs, highest priority goes to **`leanpcs-privacy-piop-sumcheck-evm`**, **`leansphincs-144bit-wotsc-leaf-evm`**, **`leanpcs-gf128-mulfield-coset8-evm`**, and **`keccak-f1600-24r-evm`**.
+
+Pinned to the active `main` branch of **leanEthereum/leanPCS**, **leanEthereum/leanVM**, **ZKNoxHQ/ETHFALCON** and **ZKNoxHQ/ETHDILITHIUM**. Every rung must rebuild byte-for-byte under solc `0.8.37+commit.f401782d`, carry an upstream-compatible `SPDX-License-Identifier` header in `artifact.source`, and stay within `max_codesize` so in-place replacement never pushes an upstream contract over EIP-170.
 
 | Ratchet | Upstream (repository @ commit, file, function) | Interface | Metric (minimize) | Baseline | Min step | Hard bound | Max code | Reference |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
@@ -21,6 +23,8 @@ Pinned to the active `main` branch of **ZKNoxHQ/ETHFALCON**, **ZKNoxHQ/ETHDILITH
 | `ethdilithium-nttinv256-evm` | [ZKNoxHQ/ETHDILITHIUM@f9f4fe1d](https://github.com/ZKNoxHQ/ETHDILITHIUM/blob/f9f4fe1d84e68304b425e054c273c276fe44ba11/src/ZKNOX_NTT_dilithium.sol) `src/ZKNOX_NTT_dilithium.sol` · `nttInv (+ expand, compact)` (MIT) | `nttInv(uint256[32])` · selector `0xd477f5cb` | `exec_gas` | 281,604 | 2,800 | 6,000 | 2,397 B | [Reference.sol](baselines/ethdilithium-nttinv256-evm/Reference.sol) |
 | `ethdilithium-bitunpack-evm` | [ZKNoxHQ/ETHDILITHIUM@f9f4fe1d](https://github.com/ZKNoxHQ/ETHDILITHIUM/blob/f9f4fe1d84e68304b425e054c273c276fe44ba11/src/ZKNOX_dilithium_utils.sol) `src/ZKNOX_dilithium_utils.sol` · `bitUnpackAtOffset (+ compact)` (MIT) | `bitUnpack18(bytes32[18])` · selector `0xd84a9a2c` | `exec_gas` | 142,586 | 1,450 | 2,500 | 1,153 B | [Reference.sol](baselines/ethdilithium-bitunpack-evm/Reference.sol) |
 | `leanpcs-gf128-mulfield-coset8-evm` | [leanEthereum/leanPCS@38432076](https://github.com/leanEthereum/leanPCS/blob/38432076ad4b8154f427f4e0eb851e8f799d8dc3/eip-draft-mulfield.md) `eip-draft-mulfield.md` · `mulfield + foldCoset8 (GF(2^128) k=3 WHIR coset fold)` (MIT) | `foldCoset8(uint256[8],uint256[3],uint256)` · selector `0xebfa1a74` | `exec_gas` | 161,193 | 1,600 | 3,000 | 2,048 B | [Reference.sol](baselines/leanpcs-gf128-mulfield-coset8-evm/Reference.sol) |
+| `leanpcs-privacy-piop-sumcheck-evm` | [leanEthereum/leanPCS@38432076](https://github.com/leanEthereum/leanPCS/blob/38432076ad4b8154f427f4e0eb851e8f799d8dc3/eip-draft_leanPCS.md) `eip-draft_leanPCS.md` · `verifyPrivacyPiop (6-round GF(2^128) sumcheck PIOP + Fiat-Shamir + PCS_claim)` (MIT) | `verifyPrivacyPiop(bytes32,bytes32,bytes32,uint256,uint256[18],uint256)` · selector `0x791cd9d1` | `exec_gas` | 276,027 | 2,750 | 3,500 | 2,048 B | [Reference.sol](baselines/leanpcs-privacy-piop-sumcheck-evm/Reference.sol) |
+| `leansphincs-144bit-wotsc-leaf-evm` | [leanEthereum/leanVM@b813e679](https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanSphincs.lean) `formal/Statement/LeanSphincs.lean` · `Verification.otsLeaf (144-bit / 18-byte node WOTS+C chains + T_l leaf + ADRS)` (MIT) | `verifyWotsC144(bytes32,uint256,bytes32,uint256,bytes32[16])` · selector `0x1b2cacbb` | `exec_gas` | 75,701 | 760 | 2,500 | 2,048 B | [Reference.sol](baselines/leansphincs-144bit-wotsc-leaf-evm/Reference.sol) |
 
 ### Epoch 2 — Upstream-Pinned Production Targets (`require_source: true`)
 
@@ -127,6 +131,28 @@ Upstream **leanEthereum/leanPCS** (`main`, `eip-draft-mulfield.md`, `leanPCS#13`
 - `reference_hash`: `3f4bcac282d3e15c1923d9ebf4ff39a1c634d3b379bebbcfbfd06653b8b5da53`
 - Artifact: `{"format": "evm-equivalence-v1", "target": "leanpcs-gf128-mulfield-coset8-evm", "bytecode": "0x…", "source": "…"}` — runtime code answering `foldCoset8(uint256[8],uint256[3],uint256)` (selector `0xebfa1a74`), `prague` semantics. Reference: [`baselines/leanpcs-gf128-mulfield-coset8-evm/Reference.sol`](baselines/leanpcs-gf128-mulfield-coset8-evm/Reference.sol) compiled with `solc 0.8.37+commit.f401782d --evm-version prague --optimize --optimize-runs 200 --metadata-hash none --no-cbor-metadata`.
 - **`max_codesize`: 2,048 bytes** of runtime code (reference: 688 bytes). Larger candidates are rejected before any proof, so unrolling the reference does not pay.
+
+### `leanpcs-privacy-piop-sumcheck-evm` — leanPCS 6-round GF(2^128) PQ Privacy PIOP sumcheck + Fiat–Shamir + PCS_claim verifier (EIP-8141/8288) · Epoch 3
+
+Upstream **leanEthereum/leanPCS** (`main`, `eip-draft_leanPCS.md` + `eip-draft-mulfield.md`) plain-EVM 6-round `GF(2^128)` degree-2 sumcheck PIOP + Keccak-256 Fiat–Shamir transcript + `EIP-8141` / `EIP-8288` `PCS_claim` verifier for post-quantum privacy / Merkle-nullifier proofs (replacing BN254 Groth16 on Hegotá / `I*` before or alongside `MULFIELD`). Canonical 128-bit tower elements (`a₀ | (a₁ << 64)`, nonzero top 128 bits revert); checks `P_r(0) ⊕ P_r(1) == runningClaim` across 6 rounds (12 `GF(2^128)` multiplications) plus `runningClaim == finalEval`, and returns `(pcsClaim, ok)` where `pcsClaim = keccak256(pcsCommitment || z₀..z₅ || finalEval)`. Capped at `max_codesize = 2,048` bytes with `SPDX-License-Identifier: MIT` enforced.
+
+- **Upstream:** [leanEthereum/leanPCS@38432076](https://github.com/leanEthereum/leanPCS/blob/38432076ad4b8154f427f4e0eb851e8f799d8dc3/eip-draft_leanPCS.md) `eip-draft_leanPCS.md` · `verifyPrivacyPiop (6-round GF(2^128) sumcheck PIOP + Fiat-Shamir + PCS_claim)` (MIT). Full production size; `require_source: true`; `enforce_spdx: true` (`SPDX-License-Identifier: MIT` required in `artifact.source`).
+- **Artifact (Epoch 3):** `{"format": "evm-equivalence-v1", "target": "leanpcs-privacy-piop-sumcheck-evm", "bytecode": "0x…", "source": "<single-file Solidity or Yul>", "compiler": {"language": "Solidity" | "Yul", "optimize": true, "optimize_runs": N, "via_ir": bool, "contract"?: "Name"}}`. The checker rebuilds `source` with solc 0.8.37+commit.f401782d (`--evm-version prague`, no metadata) and requires the exact `bytecode`. `pnp ratchet-init` starts from the upstream source and its settings (reference: `solc 0.8.37+commit.f401782d --evm-version prague --optimize --optimize-runs 200 --metadata-hash none --no-cbor-metadata`).
+- Live frontier starts at the baseline **276,027 exec_gas**; a rung must reach `<= best − 2,750` and stay `>= 3,500`.
+- `reference_hash`: `6fc040e9e322c592f4e71d55a16f92686e53928457d206bc8d471e603a4d87cd`
+- Artifact: `{"format": "evm-equivalence-v1", "target": "leanpcs-privacy-piop-sumcheck-evm", "bytecode": "0x…", "source": "…"}` — runtime code answering `verifyPrivacyPiop(bytes32,bytes32,bytes32,uint256,uint256[18],uint256)` (selector `0x791cd9d1`), `prague` semantics. Reference: [`baselines/leanpcs-privacy-piop-sumcheck-evm/Reference.sol`](baselines/leanpcs-privacy-piop-sumcheck-evm/Reference.sol) compiled with `solc 0.8.37+commit.f401782d --evm-version prague --optimize --optimize-runs 200 --metadata-hash none --no-cbor-metadata`.
+- **`max_codesize`: 2,048 bytes** of runtime code (reference: 801 bytes). Larger candidates are rejected before any proof, so unrolling the reference does not pay.
+
+### `leansphincs-144bit-wotsc-leaf-evm` — 144-bit (N = 18-byte node) leanSPHINCS WOTS+C chains + T_l leaf + ADRS word mutation (Hegotá soft-frozen profile) · Epoch 3
+
+Upstream **leanEthereum/leanVM** (`main`, `formal/Statement/LeanSphincs.lean`, Hegotá soft-frozen 144-bit / `5.7 KB` profile) plain-EVM 144-bit (`N = 18`-byte node width) `WOTS+C` fixed-sum chain walk (16 base-4 chains, target sum 24) + `338`-byte `T_l` one-time leaf compression + FIPS 205 32-byte `ADRS` word mutation kernel. All 18-byte digests sit in the top 144 bits of `bytes32` (nonzero low 112 bits, dirty `ADRS` type/chain/step bits or `counter >= 2^32` revert); returns `(otsLeaf, validSum)` without reverting on bad digit sum. Capped at `max_codesize = 2,048` bytes with `SPDX-License-Identifier: MIT` enforced.
+
+- **Upstream:** [leanEthereum/leanVM@b813e679](https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanSphincs.lean) `formal/Statement/LeanSphincs.lean` · `Verification.otsLeaf (144-bit / 18-byte node WOTS+C chains + T_l leaf + ADRS)` (MIT). Full production size; `require_source: true`; `enforce_spdx: true` (`SPDX-License-Identifier: MIT` required in `artifact.source`).
+- **Artifact (Epoch 3):** `{"format": "evm-equivalence-v1", "target": "leansphincs-144bit-wotsc-leaf-evm", "bytecode": "0x…", "source": "<single-file Solidity or Yul>", "compiler": {"language": "Solidity" | "Yul", "optimize": true, "optimize_runs": N, "via_ir": bool, "contract"?: "Name"}}`. The checker rebuilds `source` with solc 0.8.37+commit.f401782d (`--evm-version prague`, no metadata) and requires the exact `bytecode`. `pnp ratchet-init` starts from the upstream source and its settings (reference: `solc 0.8.37+commit.f401782d --evm-version prague --optimize --optimize-runs 200 --metadata-hash none --no-cbor-metadata`).
+- Live frontier starts at the baseline **75,701 exec_gas**; a rung must reach `<= best − 760` and stay `>= 2,500`.
+- `reference_hash`: `e7b9f9c3e9f24e05f8f7bd25279690bf5e50b3f8bcb9b7af9e5007a64768bef2`
+- Artifact: `{"format": "evm-equivalence-v1", "target": "leansphincs-144bit-wotsc-leaf-evm", "bytecode": "0x…", "source": "…"}` — runtime code answering `verifyWotsC144(bytes32,uint256,bytes32,uint256,bytes32[16])` (selector `0x1b2cacbb`), `prague` semantics. Reference: [`baselines/leansphincs-144bit-wotsc-leaf-evm/Reference.sol`](baselines/leansphincs-144bit-wotsc-leaf-evm/Reference.sol) compiled with `solc 0.8.37+commit.f401782d --evm-version prague --optimize --optimize-runs 200 --metadata-hash none --no-cbor-metadata`.
+- **`max_codesize`: 2,048 bytes** of runtime code (reference: 1,163 bytes). Larger candidates are rejected before any proof, so unrolling the reference does not pay.
 
 ### `mldsa-nttfw256-packed-evm` — ZKNox ML-DSA-44 forward NTT, n = 256, packed 4 × 64-bit lanes (upstream ETHDILITHIUM) · Epoch 2
 
@@ -246,7 +272,7 @@ A 3-round slice of the raw FIPS-202 Keccak-f[1600] permutation, the SHAKE128/SHA
 
 ## Policy
 
-`.open-math/open-policy.json`: `version: 8`, `checker: "equivalence-ratchet-v1"`, 18 ratchets, SHA-256 `11eaef9de9be0dc46df03d789285272bbecdf3dbe7ab9c8e1b742ef3651c0fb8`.
+`.open-math/open-policy.json`: `version: 8`, `checker: "equivalence-ratchet-v1"`, 20 ratchets, SHA-256 `b009b6c79c0ab163235b8263cb6bcd67d1012e46189595aa4ca61efc04ab843b`.
 
 ## License
 
