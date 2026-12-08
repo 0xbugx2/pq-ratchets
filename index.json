@@ -15,6 +15,23 @@
       "title": "Two ETHFALCON transforms in one word with a square-zero multiplier at 23,234 gas",
       "status": "credited",
       "points": "475",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "1100",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "1100",
+        "problem": "pq-ratchets",
+        "returned_points": "220",
+        "total_award_budgets": "34150",
+        "total_awarded": "34150",
+        "total_impact_points": "0",
+        "total_initial_points": "34150",
+        "total_note_points": "75",
+        "total_reserved_points": "0",
+        "total_returned_points": "6815",
+        "transferable": false
+      },
       "awardBudget": "475",
       "initialPaid": "380",
       "impactReserve": "95",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-122-a6c9047611f3-e12aa8d926c5.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/48130423740",
-      "updatedAt": "2026-12-08T18:38:41.386Z",
+      "updatedAt": "2026-12-08T18:38:46.721Z",
       "commentId": 7526829824,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-120-3da869ca58e9-a394afbb5a88",
