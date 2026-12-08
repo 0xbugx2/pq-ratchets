@@ -13,15 +13,20 @@
       "evidenceKind": "ratchet",
       "verification": "verified",
       "title": "ETHFALCON 512-point inverse NTT with a folded final difference multiplier at 168,740 gas",
-      "status": "provisional",
-      "points": "0",
+      "status": "credited",
+      "points": "325",
+      "awardBudget": "325",
+      "initialPaid": "260",
+      "impactReserve": "65",
+      "reserveReturned": "65",
+      "reserveSettled": true,
       "impact": null,
       "dependencies": [
         "pr-120-3da869ca58e9-a394afbb5a88"
       ],
       "report": "reports/pr-128-befba22f198f-75df3fdbebab.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/48142844274",
-      "updatedAt": "2026-12-08T19:41:05.382Z",
+      "updatedAt": "2026-12-08T19:41:11.895Z",
       "commentId": 7528678904,
       "needsResume": true
     },
