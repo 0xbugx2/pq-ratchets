@@ -13,13 +13,19 @@
       "evidenceKind": "ratchet",
       "verification": "verified",
       "title": "ETHDILITHIUM forward NTT (n = 256) at 74,524 gas: 3+2+3 Cooley-Tukey decomposition, stack-preloaded Pass B/C twiddles, and zero-SWAP pre-pushed-q butterflies",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-96-5844bacef387-bf92d8dff86d",
+        "pr-79-3ce6fe399087-36d4406d00fb",
+        "pr-106-1ecb845eba1f-48c1194462fc",
+        "pr-115-d01702f6db25-161aa55c2c92",
+        "pr-120-3da869ca58e9-a394afbb5a88"
+      ],
       "report": "reports/pr-124-3928b3925869-eded111bcc39.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/48136695226",
-      "updatedAt": "2026-12-08T19:02:42.037Z",
+      "updatedAt": "2026-12-08T19:02:46.752Z",
       "commentId": 7527761238,
       "needsResume": true
     },
