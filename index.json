@@ -13,13 +13,16 @@
       "evidenceKind": "ratchet",
       "verification": "verified",
       "title": "Six-round leanPCS privacy sumcheck in 29,049 gas with shared 80-bit Karatsuba lanes",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-129-2f5b6ba7a6ce-e99f4d191feb",
+        "pr-132-cc454eea649f-c172b31422ab"
+      ],
       "report": "reports/pr-137-4e8f92818e61-f8f4b29fad76.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/48178760288",
-      "updatedAt": "2026-12-08T22:44:01.111Z",
+      "updatedAt": "2026-12-08T22:44:05.942Z",
       "commentId": 7533541101,
       "needsResume": true
     },
