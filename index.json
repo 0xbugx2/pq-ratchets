@@ -15,6 +15,23 @@
       "title": "Straight-line three-step WOTS+C chain for the 144-bit leanSPHINCS leaf at 12,470 gas",
       "status": "credited",
       "points": "150",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "150",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "150",
+        "problem": "pq-ratchets",
+        "returned_points": "30",
+        "total_award_budgets": "31175",
+        "total_awarded": "31175",
+        "total_impact_points": "0",
+        "total_initial_points": "31175",
+        "total_note_points": "75",
+        "total_reserved_points": "0",
+        "total_returned_points": "6220",
+        "transferable": false
+      },
       "awardBudget": "150",
       "initialPaid": "120",
       "impactReserve": "30",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-105-6eb1b041ce2e-67a8bc110087.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/48077936016",
-      "updatedAt": "2026-12-08T14:18:44.852Z",
+      "updatedAt": "2026-12-08T14:18:50.525Z",
       "commentId": 7519540719,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-104-5855076f6ff5-9365a4af85bc",
