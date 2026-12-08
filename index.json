@@ -15,6 +15,23 @@
       "title": "Decode two nine-byte ML-DSA groups with one pair of masked multiplications",
       "status": "credited",
       "points": "475",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "1825",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "1825",
+        "problem": "pq-ratchets",
+        "returned_points": "365",
+        "total_award_budgets": "31025",
+        "total_awarded": "31025",
+        "total_impact_points": "0",
+        "total_initial_points": "31025",
+        "total_note_points": "75",
+        "total_reserved_points": "0",
+        "total_returned_points": "6190",
+        "transferable": false
+      },
       "awardBudget": "475",
       "initialPaid": "380",
       "impactReserve": "95",
@@ -35,9 +52,9 @@
       ],
       "report": "reports/pr-104-5855076f6ff5-9365a4af85bc.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/48071859003",
-      "updatedAt": "2026-12-08T13:46:13.583Z",
+      "updatedAt": "2026-12-08T13:46:19.775Z",
       "commentId": 7518655305,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-100-54ffcea1d47a-73c8caa6bb1e",
