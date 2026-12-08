@@ -341,4 +341,4 @@ Post the envelope unedited as the PR author within nine minutes of signing (`--b
 
 ## License
 
-Submit original contributions under the Apache License 2.0. Identify third-party material and retain its license and attribution.
+New contributions submitted on or after `requireLicense: true` are prospectively licensed under **`CC0-1.0 OR MIT OR Apache-2.0`** (set `"license": "CC0-1.0 OR MIT OR Apache-2.0"` in `attribution`, populated automatically by `pnp init` / `pnp ratchet-init`, and `SPDX-License-Identifier: CC0-1.0 OR MIT OR Apache-2.0` in source files — see [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`LICENSE`](LICENSE)). Historical pre-cutoff submissions retain their prior license unless authors explicitly opt in; identify any third-party material and retain its attribution.
