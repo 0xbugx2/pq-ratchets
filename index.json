@@ -15,6 +15,23 @@
       "title": "ETHFALCON 512-point inverse NTT with a folded final difference multiplier at 168,740 gas",
       "status": "credited",
       "points": "325",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "1425",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "1425",
+        "problem": "pq-ratchets",
+        "returned_points": "285",
+        "total_award_budgets": "34800",
+        "total_awarded": "34800",
+        "total_impact_points": "0",
+        "total_initial_points": "34800",
+        "total_note_points": "75",
+        "total_reserved_points": "0",
+        "total_returned_points": "6945",
+        "transferable": false
+      },
       "awardBudget": "325",
       "initialPaid": "260",
       "impactReserve": "65",
@@ -35,9 +52,9 @@
       ],
       "report": "reports/pr-128-befba22f198f-75df3fdbebab.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/48142844274",
-      "updatedAt": "2026-12-08T19:41:21.436Z",
+      "updatedAt": "2026-12-08T19:41:27.299Z",
       "commentId": 7528678904,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-124-3928b3925869-eded111bcc39",
