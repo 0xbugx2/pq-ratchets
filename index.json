@@ -13,7 +13,7 @@
       "evidenceKind": "ratchet",
       "verification": "verified",
       "title": "Keccak-f[1600] in 29,102 gas: replication-rotated theta parities and an exact DP carry schedule",
-      "status": "submitted",
+      "status": "provisional",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -24,7 +24,7 @@
       ],
       "report": "reports/pr-92-902ebc859dc3-7d8b8d167dca.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/47997715969",
-      "updatedAt": "2026-12-08T06:05:30.305Z",
+      "updatedAt": "2026-12-08T06:05:35.158Z",
       "commentId": 7507527093,
       "needsResume": true
     },
